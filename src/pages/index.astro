@@ -44,12 +44,52 @@ const description =
   'Software engineering student building secure, reliable software systems. ' +
   'Spring Boot, Java, Python · ISC2 Certified in Cybersecurity · networking & access control. ' +
   'Based in London, UK.';
+
+const title = 'David Agugharam — Software Engineering & Cybersecurity Student';
+const ogImage = new URL('/og.png', Astro.site);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'David Agugharam',
+  url: 'https://davidagugharam.com',
+  sameAs: [
+    'https://github.com/Agrames',
+    'https://www.linkedin.com/in/david-agugharam',
+  ],
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'University of Hertfordshire',
+  },
+  knowsAbout: [
+    'software engineering',
+    'cybersecurity',
+    'networking',
+    'Spring Boot',
+  ],
+};
 ---
 
-<Base
-  title="David Agugharam — Software Engineering & Cybersecurity Student"
-  description={description}
->
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://davidagugharam.com/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="David Agugharam — software engineering student building secure, reliable software systems"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#101213" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+  </Fragment>
   <Header />
   <main id="main">
     <section class="hero" aria-label="Introduction">
