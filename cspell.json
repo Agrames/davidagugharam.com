@@ -1,0 +1,23 @@
+{
+  "version": "0.2",
+  "language": "en-GB",
+  "files": ["src/**/*.{astro,md,ts}", "README.md"],
+  "words": [
+    "Agugharam",
+    "Aptech",
+    "astrojs",
+    "Cloudflare",
+    "davidagugharam",
+    "fontsource",
+    "gridworld",
+    "Gridworlds",
+    "Hertfordshire",
+    "idempotency",
+    "LangChain",
+    "lhci",
+    "Plex",
+    "subline",
+    "subnetting",
+    "Wokwi"
+  ]
+}
