@@ -1,43 +1,47 @@
-# Astro Starter Kit: Minimal
+# davidagugharam.com
+
+Personal portfolio of David Agugharam — software engineering student building secure,
+reliable software systems. Built and deployed from scratch: the site itself is the
+first deployed project it showcases, with a live URL, CI quality gates, and strict
+security headers.
+
+**Live:** <https://davidagugharam.com>
+
+## Stack
+
+- [Astro](https://astro.build) — static output, zero JS shipped by default (the whole
+  site ships under 1 KB of JavaScript)
+- Vanilla CSS with design tokens in [src/styles/tokens.css](src/styles/tokens.css) —
+  no frameworks, deliberately; token discipline is clearer in raw CSS at this size
+- TypeScript for the two small script islands (terminal line typing, scroll reveals)
+- Self-hosted fonts via Fontsource (Instrument Sans, IBM Plex Mono) — no CDN requests
+- Cloudflare Pages — push to `main` deploys production; PRs get preview URLs
+
+## Architecture notes
+
+- Design tokens, copy, and layout follow [docs/BLUEPRINT.md](docs/BLUEPRINT.md)
+- Projects are an Astro content collection (`src/content/projects/`), one markdown
+  file per project
+- The hero terminal animation respects `prefers-reduced-motion` and renders its final
+  state without JavaScript
+- Content-Security-Policy carries no `unsafe-inline`: all CSS/JS is forced into
+  external files (`build.inlineStylesheets: 'never'`, `assetsInlineLimit: 0`), headers
+  served via [public/_headers](public/_headers)
+- CI gates every PR: `astro check`, build, spell check (`cspell`, en-GB), and
+  Lighthouse CI asserting ≥ 95 in all four categories
+
+## Local dev
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # dev server on :4321
+npm run build    # static build to dist/
+npm run check    # astro type check
+npm run spell    # cspell over src + README
+npm run lhci     # lighthouse against dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Licence
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT for the code ([LICENSE](LICENSE)). Site content — text, CV, personal
+information — © 2026 David Agugharam.
