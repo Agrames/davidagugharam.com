@@ -1,0 +1,29 @@
+{
+  "name": "davidagugharam.com",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "spell": "cspell --no-progress \"src/**/*.{astro,md,ts}\" \"README.md\"",
+    "lhci": "lhci autorun"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/instrument-sans": "^5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "astro": "^6.4.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@lhci/cli": "^0.15.1",
+    "cspell": "^10.0.1",
+    "typescript": "^6.0.3"
+  }
+}
