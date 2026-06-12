@@ -19,7 +19,8 @@ security headers.
 
 ## Architecture notes
 
-- Design tokens, copy, and layout follow [docs/BLUEPRINT.md](docs/BLUEPRINT.md)
+- Design tokens, page order, motion rules, and the quality floor are documented
+  in [docs/DESIGN.md](docs/DESIGN.md)
 - Projects are an Astro content collection (`src/content/projects/`), one markdown
   file per project
 - The hero terminal animation respects `prefers-reduced-motion` and renders its final
