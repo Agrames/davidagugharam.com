@@ -1,0 +1,32 @@
+/* design tokens per docs/BLUEPRINT.md section 6 - everything derives from these */
+:root {
+  /* colour */
+  --bg: #101213;
+  --surface: #181b1d;
+  --text: #e8e6e1;
+  --text-dim: #9a958c;
+  --accent: #e0a458;
+  --accent-dim: #8a6a3f;
+  --line: #2a2d2f;
+
+  /* type */
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  /* scale: 12.5 / 14(mono) / 16 / 18 / 24 / 36 / 56 / 80(clamp) */
+  --size-xs: 0.78125rem;
+  --size-mono: 0.875rem;
+  --size-base: 1rem;
+  --size-md: 1.125rem;
+  --size-lg: 1.5rem;
+  --size-xl: 2.25rem;
+  --size-2xl: 3.5rem;
+  --size-display: clamp(2.25rem, 1rem + 5.5vw, 5rem);
+
+  /* layout */
+  --content-max: 67.5rem;
+  --header-h: 56px;
+  --space-section: clamp(5rem, 3rem + 8vw, 10rem);
+  --space-block: 2rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
