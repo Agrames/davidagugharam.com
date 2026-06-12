@@ -1,17 +1,204 @@
 ---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import TerminalLine from '../components/TerminalLine.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Row from '../components/Row.astro';
+import Footer from '../components/Footer.astro';
 
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+// wording below mirrors cv.pdf exactly - zero drift is a release gate
+const certifications = [
+  { name: 'ISC2 Certified in Cybersecurity (CC)', meta: 'Oct 2025' },
+  { name: 'Foundations in Cybersecurity (Google)', meta: 'Jul 2025' },
+  { name: 'Crash Course on Python (Google)', meta: 'Jul 2025' },
+  {
+    name: 'AI & Java Workshop, Microsoft Reactor (LangChain4j, LLM API integration)',
+    meta: 'Feb 2026',
+  },
+];
+
+const skills = [
+  { group: 'Languages', items: 'Python, Java, C++, JavaScript, HTML & CSS' },
+  {
+    group: 'Tools & Technologies',
+    items:
+      'Git, Linux, SQL, Spring Boot, LangChain4j, Bash, VS Code, NetBeans, Wokwi, Microsoft 365',
+  },
+  {
+    group: 'Networking & Security',
+    items: 'TCP/IP, subnetting, static routing, DHCP, access control',
+  },
+  {
+    group: 'Concepts',
+    items:
+      'OOP, algorithms & data structures, REST APIs, systems troubleshooting, technical documentation',
+  },
+];
+
+const description =
+  'Software engineering student building secure, reliable software systems. ' +
+  'Spring Boot, Java, Python · ISC2 Certified in Cybersecurity · networking & access control. ' +
+  'Based in London, UK.';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="David Agugharam — Software Engineering & Cybersecurity Student"
+  description={description}
+>
+  <Header />
+  <main id="main">
+    <section class="hero" aria-label="Introduction">
+      <div class="wrap">
+        <h1>Software engineering student building secure, reliable software systems.</h1>
+        <p class="mono subline">
+          BSc Computer Science (Software Engineering) · University of Hertfordshire ·
+          Expected May 2027 · Predicted First Class Honours
+        </p>
+        <TerminalLine />
+        <p class="ctas">
+          <a class="btn btn-primary" href="/cv.pdf">Download CV (PDF)</a>
+          <a class="btn" href="https://github.com/Agrames">GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <hr class="section-rule" />
+        <h2 class="eyebrow" id="projects-heading">Projects</h2>
+        <div class="cards">
+          {
+            projects.map((project) => (
+              <ProjectCard
+                title={project.data.title}
+                summary={project.data.summary}
+                tags={project.data.tags}
+                dates={project.data.dates}
+                repo={project.data.repo}
+                compact={project.data.compact}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" aria-labelledby="certifications-heading">
+      <div class="wrap">
+        <hr class="section-rule" />
+        <h2 class="eyebrow" id="certifications-heading">Certifications</h2>
+        <div class="rows">
+          {certifications.map((cert) => <Row name={cert.name} meta={cert.meta} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="wrap">
+        <hr class="section-rule" />
+        <h2 class="eyebrow" id="skills-heading">Skills</h2>
+        <dl class="skills reveal">
+          {
+            skills.map((row) => (
+              <div class="skill-row">
+                <dt class="mono">{row.group}</dt>
+                <dd>{row.items}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-heading">
+      <div class="wrap">
+        <hr class="section-rule" />
+        <h2 class="eyebrow" id="education-heading">Education &amp; Experience</h2>
+        <div class="rows">
+          <Row
+            name="University of Hertfordshire — BSc Computer Science (Software Engineering)"
+            meta="Expected May 2027"
+            detail="Predicted First Class Honours; achieved 2:1 in Year 1"
+          />
+          <Row
+            name="Aptech — Website Developer"
+            meta="Oct – Dec 2023"
+            detail="Front-end components delivered to deadline in a small remote team; wrote onboarding docs"
+          />
+          <Row name="British Heart Foundation — Retail Volunteer" meta="Apr – Jun 2024" />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(5rem, 14vh, 9rem) 0;
+  }
+
+  h1 {
+    font-size: var(--size-display);
+    max-width: 18ch;
+  }
+
+  .subline {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+  }
+
+  .hero :global(.terminal) {
+    margin-top: 2.5rem;
+  }
+
+  .ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+
+  .eyebrow {
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  .rows,
+  .cards {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .skills {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 0.25rem 2rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .skill-row dt {
+    font-weight: 500;
+  }
+
+  .skill-row dd {
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 640px) {
+    .skill-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

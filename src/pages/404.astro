@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="404 — David Agugharam"
+  description="Page not found. David Agugharam — software engineering student building secure, reliable software systems."
+>
+  <main id="main" class="wrap">
+    <p class="mono status">$ GET {'{path}'}   → 404 not found</p>
+    <h1>Nothing at this route.</h1>
+    <p class="back"><a href="/">Back to davidagugharam.com →</a></p>
+  </main>
+</Base>
+
+<style>
+  main {
+    padding-block: clamp(6rem, 20vh, 12rem);
+  }
+
+  .status {
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: var(--size-xl);
+  }
+
+  .back {
+    margin-top: 2rem;
+  }
+</style>

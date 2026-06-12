@@ -9,7 +9,7 @@ const projects = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()),
     dates: z.string(),
-    repo: z.string().url().optional(),
+    repo: z.url().optional(),
     order: z.number(),
     compact: z.boolean().default(false),
   }),
