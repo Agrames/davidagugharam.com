@@ -1,0 +1,70 @@
+---
+---
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a href="#top" class="name">David Agugharam</a>
+    <nav aria-label="Site">
+      <a href="#projects">Projects</a>
+      <a href="#skills" class="wide-only">Skills</a>
+      <a href="#contact" class="wide-only">Contact</a>
+      <a href="/cv.pdf" class="btn">CV</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--header-h);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .name {
+    font-family: var(--font-mono);
+    font-size: var(--size-mono);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding-block: 0.75rem;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  nav a:not(.btn) {
+    font-size: var(--size-mono);
+    text-decoration: none;
+    color: var(--text-dim);
+    padding-block: 0.75rem;
+  }
+
+  nav a:not(.btn):hover {
+    color: var(--accent);
+  }
+
+  nav .btn {
+    min-height: 36px;
+    padding: 0.3rem 0.9rem;
+  }
+
+  @media (max-width: 540px) {
+    .wide-only {
+      display: none;
+    }
+  }
+</style>

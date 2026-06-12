@@ -1,0 +1,81 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  tags: string[];
+  dates: string;
+  repo?: string;
+  compact?: boolean;
+}
+
+const { title, summary, tags, dates, repo, compact = false } = Astro.props;
+---
+
+<article class:list={['card', 'reveal', { compact }]}>
+  <div class="head">
+    <h3>{title}</h3>
+    <span class="mono dates">{dates}</span>
+  </div>
+  <p class="summary">{summary}</p>
+  <p class="mono meta">
+    <span class="tags">{tags.join(' · ')}</span>
+    {repo && <a href={repo}>code →</a>}
+  </p>
+</article>
+
+<style>
+  .card {
+    padding: 1.5rem;
+    margin-inline: -1.5rem;
+    border: 1px solid transparent;
+    border-top-color: var(--line);
+    border-radius: 2px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .card:hover {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  h3 {
+    font-size: var(--size-lg);
+  }
+
+  .compact h3 {
+    font-size: var(--size-md);
+  }
+
+  .summary {
+    max-width: 56ch;
+    margin-top: 0.5rem;
+    color: var(--text);
+  }
+
+  .compact .summary {
+    color: var(--text-dim);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+  }
+
+  .meta a {
+    color: var(--accent);
+    text-decoration-color: var(--accent-dim);
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+---
+
+<footer id="contact">
+  <div class="wrap">
+    <hr class="section-rule" />
+    <div class="inner">
+      <p class="eyebrow">Get in touch</p>
+      <p class="email">
+        <a href="mailto:davidagugharam@gmail.com">davidagugharam@gmail.com</a>
+      </p>
+      <p class="links mono">
+        <a href="https://github.com/Agrames">GitHub</a>
+        <a href="https://www.linkedin.com/in/david-agugharam">LinkedIn</a>
+        <a href="/cv.pdf">Download CV (PDF)</a>
+      </p>
+      <p class="colophon mono">
+        © 2026 David Agugharam · built with Astro, deployed on Cloudflare Pages
+        · <a href="https://github.com/Agrames/davidagugharam.com">source →</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: var(--space-section);
+  }
+
+  .inner {
+    padding-block: 4rem;
+  }
+
+  .email {
+    margin-top: 1.5rem;
+    font-size: var(--size-lg);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .email a {
+    text-decoration-color: var(--accent-dim);
+  }
+
+  .links {
+    display: flex;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .links a,
+  .colophon a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--text-dim);
+  }
+
+  .links a:hover,
+  .colophon a:hover {
+    color: var(--accent);
+  }
+
+  .colophon {
+    margin-top: 3rem;
+    font-size: var(--size-xs);
+  }
+</style>

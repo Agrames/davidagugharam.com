@@ -1,0 +1,54 @@
+---
+interface Props {
+  name: string;
+  meta: string;
+  detail?: string;
+}
+
+const { name, meta, detail } = Astro.props;
+---
+
+<div class="row reveal">
+  <div>
+    <p class="name">{name}</p>
+    {detail && <p class="detail">{detail}</p>}
+  </div>
+  <span class="mono meta">{meta}</span>
+</div>
+
+<style>
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .name {
+    font-weight: 500;
+  }
+
+  .detail {
+    color: var(--text-dim);
+    max-width: 56ch;
+    margin-top: 0.25rem;
+  }
+
+  .meta {
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  @media (max-width: 540px) {
+    .row {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .meta {
+      text-align: left;
+    }
+  }
+</style>
