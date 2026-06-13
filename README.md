@@ -9,12 +9,12 @@ security headers.
 
 ## Stack
 
-- [Astro](https://astro.build) — static output, zero JS shipped by default (the whole
-  site ships under 1 KB of JavaScript)
+- [Astro](https://astro.build) — static output, near-zero JS (the whole site ships
+  under 1 KB of JavaScript; the cinematic motion is CSS scroll-driven)
 - Vanilla CSS with design tokens in [src/styles/tokens.css](src/styles/tokens.css) —
   no frameworks, deliberately; token discipline is clearer in raw CSS at this size
 - TypeScript for the two small script islands (terminal line typing, scroll reveals)
-- Self-hosted fonts via Fontsource (Instrument Sans, IBM Plex Mono) — no CDN requests
+- Self-hosted fonts via Fontsource (Fraunces, Geist, IBM Plex Mono) — no CDN requests
 - Cloudflare Pages — push to `main` deploys production; PRs get preview URLs
 
 ## Architecture notes
@@ -23,13 +23,16 @@ security headers.
   in [docs/DESIGN.md](docs/DESIGN.md)
 - Projects are an Astro content collection (`src/content/projects/`), one markdown
   file per project
-- The hero terminal animation respects `prefers-reduced-motion` and renders its final
-  state without JavaScript
+- All motion (hero terminal typing, scroll reveals, the cinematic hero scrub, pinned
+  section eyebrows) respects `prefers-reduced-motion` and degrades to a fully visible
+  static page without JavaScript
 - Content-Security-Policy carries no `unsafe-inline`: all CSS/JS is forced into
   external files (`build.inlineStylesheets: 'never'`, `assetsInlineLimit: 0`), headers
   served via [public/_headers](public/_headers)
 - CI gates every PR: `astro check`, build, spell check (`cspell`, en-GB), and
-  Lighthouse CI asserting ≥ 95 in all four categories
+  Lighthouse CI — accessibility, best-practices and SEO asserted ≥ 95 (errors);
+  performance is a warning, since the design favours an immersive, type-led
+  experience over a perfect performance score
 
 ## Local dev
 

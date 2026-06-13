@@ -9,45 +9,60 @@ All colour pairs hold WCAG AA. Defined in [src/styles/tokens.css](../src/styles/
 
 ```
 --bg          #101213   deep ink charcoal page background
---surface     #181B1D   cards/rows on hover only
+--surface     #181B1D   subtle raised surface
 --text        #E8E6E1   warm off-white
 --text-dim    #9A958C   secondary text, mono meta
---accent      #E0A458   terminal amber - links, eyebrows, focus, never large fills
---accent-dim  #8A6A3F   borders, underlines
+--accent      #E0A458   terminal amber - links, eyebrows, italic accents, focus
+--accent-dim  #8A6A3F   borders, underlines, terminal rule
 --line        #2A2D2F   hairline rules
 ```
 
-Typography: Instrument Sans (display 600 / body 400–500) + IBM Plex Mono
-(meta rows, tags, dates, eyebrows, terminal line). Two families, self-hosted
-via Fontsource, latin subsets. Scale: 12.5 / 14 / 16 / 18 / 24 / 36 / 56 /
-80px-clamp.
+Typography — editorial serif contrast:
 
-Layout: 1080px max content column, continuous `--bg` page — sections are
-separated by spacing, hairline rules, and mono eyebrows, never boxed panels.
+- **Fraunces** (variable, optical-size + weight axes) for display headings and
+  the footer email. High optical size (`opsz` 144) drives the high-contrast
+  serif look; an italic cut in `--accent` is used for accent words.
+- **Geist** (variable) for body copy.
+- **IBM Plex Mono** for eyebrows, meta rows, tags, dates, and the terminal line.
+
+Three families, self-hosted via Fontsource, `font-display: swap`. Display type
+clamps up to ~120px.
+
+Layout: 1152px max content column, continuous `--bg` page — sections are
+separated by spacing, hairline rules, and pinned mono eyebrows, never boxed
+panels. Projects are large typographic entries (index number · serif title ·
+summary · mono tags), not cards.
 
 ## Page order
 
 Hero (positioning line, mono subline, terminal animation, two CTAs) →
 Projects → Certifications → Skills → Education & Experience → Contact footer.
 
-## Motion
+## Motion — immersive / cinematic
 
-Exactly two effects, nothing else:
+The page is meant to flow. Every effect below degrades to a fully visible,
+static page under `prefers-reduced-motion: reduce` or with JavaScript disabled
+(the hidden/animated states are only armed once a `html.js` class is set).
 
-1. The hero terminal line types once on load (~3s) then rests with a static
-   cursor. Under `prefers-reduced-motion: reduce` (or without JS) it renders
-   its final state statically.
-2. Scroll-triggered fade + 8px rise on section entry — one
-   IntersectionObserver, fires once per element, fully inert under reduced
-   motion, and content is never hidden when JS is unavailable.
+1. **Hero terminal** types once on load (~3s), then rests with a static cursor;
+   static final state under reduced motion / no JS.
+2. **Scroll reveals** — content fades and rises as it enters the viewport
+   (one IntersectionObserver, fires once per element).
+3. **Cinematic hero scrub** — the hero drifts up and fades as you scroll past
+   it, via CSS scroll-driven animation (`animation-timeline: scroll()`) where
+   supported; otherwise it simply stays put.
+4. **Pinned section eyebrows** — each section's mono label sticks beneath the
+   header while its content scrolls past, giving the page its sense of flow.
 
 ## Quality floor
 
 - WCAG AA contrast everywhere; visible 2px accent focus rings; full keyboard
   navigation; skip link first in DOM; semantic landmarks; one `h1`;
   touch targets ≥ 44px.
-- Lighthouse ≥ 95 in all four categories (asserted in CI).
-- Total shipped JS < 50KB (currently ~1KB).
+- Lighthouse: accessibility, best-practices and SEO ≥ 95 (CI errors).
+  Performance is a CI warning — the design intentionally trades some of the
+  performance score for an immersive, type-led experience (web fonts + motion).
+- Total shipped JS < 50KB (currently ~1KB; motion is CSS-driven).
 - No third-party requests except the Cloudflare analytics beacon.
 - Content-Security-Policy without `unsafe-inline` — all CSS/JS forced into
   external files at build time.

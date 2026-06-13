@@ -1,5 +1,6 @@
 ---
 interface Props {
+  num: number;
   title: string;
   summary: string;
   tags: string[];
@@ -8,74 +9,82 @@ interface Props {
   compact?: boolean;
 }
 
-const { title, summary, tags, dates, repo, compact = false } = Astro.props;
+const { num, title, summary, tags, dates, repo, compact = false } = Astro.props;
+const label = String(num).padStart(2, '0');
 ---
 
-<article class:list={['card', 'reveal', { compact }]}>
-  <div class="head">
-    <h3>{title}</h3>
-    <span class="mono dates">{dates}</span>
-  </div>
-  <p class="summary">{summary}</p>
-  <p class="mono meta">
-    <span class="tags">{tags.join(' · ')}</span>
-    {repo && <a href={repo}>code →</a>}
+<article class:list={['proj', 'reveal', { compact }]}>
+  <p class="proj-top mono">
+    <span class="num">{label}</span>
+    <span class="dates">{dates}</span>
+  </p>
+  <h3 class="proj-title">{title}</h3>
+  <p class="proj-summary">{summary}</p>
+  <p class="proj-tags mono">
+    <span>{tags.join('  /  ')}</span>
+    {repo && <a class="link-underline" href={repo}>view code →</a>}
   </p>
 </article>
 
 <style>
-  .card {
-    padding: 1.5rem;
-    margin-inline: -1.5rem;
-    border: 1px solid transparent;
-    border-top-color: var(--line);
-    border-radius: 2px;
-    transition: background 0.2s ease, border-color 0.2s ease;
+  .proj {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--line);
   }
 
-  .card:hover {
-    background: var(--surface);
-    border-color: var(--line);
-  }
-
-  .head {
+  .proj-top {
     display: flex;
-    align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
   }
 
-  h3 {
-    font-size: var(--size-lg);
+  .num {
+    color: var(--accent);
   }
 
-  .compact h3 {
+  .proj-title {
+    font-size: var(--size-2xl);
+    transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    width: fit-content;
+  }
+
+  .compact .proj-title {
+    font-size: var(--size-xl);
+  }
+
+  .proj:hover .proj-title {
+    color: var(--accent);
+    transform: translateX(0.5rem);
+  }
+
+  .proj-summary {
+    max-width: 52ch;
+    margin-top: 1.25rem;
     font-size: var(--size-md);
-  }
-
-  .summary {
-    max-width: 56ch;
-    margin-top: 0.5rem;
-    color: var(--text);
-  }
-
-  .compact .summary {
     color: var(--text-dim);
   }
 
-  .meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-top: 0.75rem;
+  .compact .proj-summary {
+    font-size: var(--size-base);
   }
 
-  .meta a {
+  .proj-tags {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .proj-tags a {
     color: var(--accent);
-    text-decoration-color: var(--accent-dim);
-    padding-block: 0.5rem;
-    margin-block: -0.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .proj-title {
+      font-size: var(--size-xl);
+    }
   }
 </style>

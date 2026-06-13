@@ -9,11 +9,11 @@ const { name, meta, detail } = Astro.props;
 ---
 
 <div class="row reveal">
-  <div>
+  <div class="row-main">
     <p class="name">{name}</p>
     {detail && <p class="detail">{detail}</p>}
   </div>
-  <span class="mono meta">{meta}</span>
+  <span class="meta mono">{meta}</span>
 </div>
 
 <style>
@@ -21,19 +21,26 @@ const { name, meta, detail } = Astro.props;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.875rem;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
     border-top: 1px solid var(--line);
   }
 
   .name {
+    font-size: var(--size-md);
     font-weight: 500;
+    transition: color 0.25s ease;
+  }
+
+  .row:hover .name {
+    color: var(--accent);
   }
 
   .detail {
     color: var(--text-dim);
     max-width: 56ch;
-    margin-top: 0.25rem;
+    margin-top: 0.4rem;
+    font-size: var(--size-base);
   }
 
   .meta {
@@ -41,10 +48,10 @@ const { name, meta, detail } = Astro.props;
     text-align: right;
   }
 
-  @media (max-width: 540px) {
+  @media (max-width: 560px) {
     .row {
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.35rem;
     }
 
     .meta {

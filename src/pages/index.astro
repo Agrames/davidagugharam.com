@@ -92,29 +92,36 @@ const personSchema = {
   </Fragment>
   <Header />
   <main id="main">
-    <section class="hero" aria-label="Introduction">
-      <div class="wrap">
-        <h1>Software engineering student building secure, reliable software systems.</h1>
-        <p class="mono subline">
-          BSc Computer Science (Software Engineering) · University of Hertfordshire ·
-          Expected May 2027 · Predicted First Class Honours
-        </p>
-        <TerminalLine />
-        <p class="ctas">
-          <a class="btn btn-primary" href="/cv.pdf">Download CV (PDF)</a>
-          <a class="btn" href="https://github.com/Agrames">GitHub</a>
-        </p>
+    <section id="top" class="hero" aria-label="Introduction">
+      <div class="wrap hero-parallax">
+        <div class="hero-rise">
+          <h1>
+            Software engineering student building <em>secure, reliable</em> software
+            systems.
+          </h1>
+          <p class="mono subline">
+            BSc Computer Science (Software Engineering) · University of Hertfordshire ·
+            Expected May 2027 · Predicted First Class Honours
+          </p>
+          <TerminalLine />
+          <p class="ctas">
+            <a class="btn btn-primary" href="/cv.pdf">Download CV (PDF)</a>
+            <a class="btn" href="https://github.com/Agrames">GitHub</a>
+          </p>
+        </div>
       </div>
     </section>
 
     <section id="projects" aria-labelledby="projects-heading">
       <div class="wrap">
-        <hr class="section-rule" />
-        <h2 class="eyebrow" id="projects-heading">Projects</h2>
-        <div class="cards">
+        <div class="section-head">
+          <h2 class="eyebrow" id="projects-heading">Selected projects</h2>
+        </div>
+        <div class="projects-list">
           {
             projects.map((project) => (
               <ProjectCard
+                num={project.data.order}
                 title={project.data.title}
                 summary={project.data.summary}
                 tags={project.data.tags}
@@ -130,8 +137,9 @@ const personSchema = {
 
     <section id="certifications" aria-labelledby="certifications-heading">
       <div class="wrap">
-        <hr class="section-rule" />
-        <h2 class="eyebrow" id="certifications-heading">Certifications</h2>
+        <div class="section-head">
+          <h2 class="eyebrow" id="certifications-heading">Certifications</h2>
+        </div>
         <div class="rows">
           {certifications.map((cert) => <Row name={cert.name} meta={cert.meta} />)}
         </div>
@@ -140,12 +148,13 @@ const personSchema = {
 
     <section id="skills" aria-labelledby="skills-heading">
       <div class="wrap">
-        <hr class="section-rule" />
-        <h2 class="eyebrow" id="skills-heading">Skills</h2>
-        <dl class="skills reveal">
+        <div class="section-head">
+          <h2 class="eyebrow" id="skills-heading">Skills</h2>
+        </div>
+        <dl class="skills">
           {
             skills.map((row) => (
-              <div class="skill-row">
+              <div class="skill-row reveal">
                 <dt class="mono">{row.group}</dt>
                 <dd>{row.items}</dd>
               </div>
@@ -157,13 +166,14 @@ const personSchema = {
 
     <section id="education" aria-labelledby="education-heading">
       <div class="wrap">
-        <hr class="section-rule" />
-        <h2 class="eyebrow" id="education-heading">Education &amp; Experience</h2>
+        <div class="section-head">
+          <h2 class="eyebrow" id="education-heading">Education &amp; experience</h2>
+        </div>
         <div class="rows">
           <Row
             name="University of Hertfordshire — BSc Computer Science (Software Engineering)"
             meta="Expected May 2027"
-            detail="Predicted First Class Honours; achieved 2:1 in Year 1"
+            detail="Predicted First Class Honours"
           />
           <Row
             name="Aptech — Website Developer"
@@ -180,36 +190,36 @@ const personSchema = {
 
 <style>
   .hero {
-    padding-block: clamp(5rem, 14vh, 9rem) 0;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--header-h) + 2rem) 4rem;
   }
 
   h1 {
     font-size: var(--size-display);
-    max-width: 18ch;
+    max-width: 16ch;
   }
 
   .subline {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
     max-width: 60ch;
+    line-height: 1.7;
   }
 
   .hero :global(.terminal) {
-    margin-top: 2.5rem;
+    margin-top: 3rem;
   }
 
   .ctas {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-top: 2.5rem;
-  }
-
-  .eyebrow {
-    padding-block: 1.25rem 1.5rem;
+    margin-top: 3rem;
   }
 
   .rows,
-  .cards {
+  .projects-list {
     display: flex;
     flex-direction: column;
   }
@@ -217,28 +227,30 @@ const personSchema = {
   .skills {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
   }
 
   .skill-row {
     display: grid;
-    grid-template-columns: 14rem 1fr;
-    gap: 0.25rem 2rem;
-    padding-top: 0.875rem;
+    grid-template-columns: 16rem 1fr;
+    gap: 0.5rem 2.5rem;
+    padding-block: 1.5rem;
     border-top: 1px solid var(--line);
   }
 
   .skill-row dt {
     font-weight: 500;
+    color: var(--text);
   }
 
   .skill-row dd {
     color: var(--text-dim);
+    font-size: var(--size-md);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     .skill-row {
       grid-template-columns: 1fr;
+      gap: 0.25rem;
     }
   }
 </style>

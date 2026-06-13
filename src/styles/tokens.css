@@ -9,24 +9,29 @@
   --accent-dim: #8a6a3f;
   --line: #2a2d2f;
 
-  /* type */
-  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  /* type families */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
 
-  /* scale: 12.5 / 14(mono) / 16 / 18 / 24 / 36 / 56 / 80(clamp) */
+  /* fraunces variation axes for display type (high optical size = high contrast) */
+  --fr-opsz: 144;
+  --fr-wght: 460;
+
+  /* scale: cinematic display tops out large; body stays readable */
   --size-xs: 0.78125rem;
   --size-mono: 0.875rem;
-  --size-base: 1rem;
-  --size-md: 1.125rem;
-  --size-lg: 1.5rem;
-  --size-xl: 2.25rem;
-  --size-2xl: 3.5rem;
-  --size-display: clamp(2.25rem, 1rem + 5.5vw, 5rem);
+  --size-base: 1.0625rem;
+  --size-md: 1.25rem;
+  --size-lg: 1.625rem;
+  --size-xl: 2.5rem;
+  --size-2xl: clamp(2.5rem, 1rem + 6vw, 4.5rem);
+  --size-display: clamp(2.75rem, 0.5rem + 9vw, 7.5rem);
 
   /* layout */
-  --content-max: 67.5rem;
-  --header-h: 56px;
-  --space-section: clamp(5rem, 3rem + 8vw, 10rem);
+  --content-max: 72rem;
+  --header-h: 60px;
+  --space-section: clamp(7rem, 5rem + 12vw, 16rem);
   --space-block: 2rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
+  --gutter: clamp(1.25rem, 5vw, 3rem);
 }

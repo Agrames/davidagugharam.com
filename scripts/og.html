@@ -6,10 +6,24 @@
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: 'Instrument Sans Variable';
-        src: url('../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2')
+        font-family: 'Fraunces';
+        src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2')
           format('woff2-variations');
-        font-weight: 300 700;
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2')
+          format('woff2-variations');
+        font-weight: 100 900;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: 'Geist';
+        src: url('../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
+          format('woff2-variations');
+        font-weight: 100 900;
       }
       @font-face {
         font-family: 'IBM Plex Mono';
@@ -29,7 +43,7 @@
         padding: 72px 80px;
         background: #101213;
         color: #e8e6e1;
-        font-family: 'Instrument Sans Variable', sans-serif;
+        font-family: 'Geist', sans-serif;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -39,21 +53,30 @@
       .eyebrow {
         font-family: 'IBM Plex Mono', monospace;
         font-size: 22px;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
         color: #e0a458;
       }
 
       h1 {
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.12;
-        max-width: 20ch;
+        font-family: 'Fraunces', serif;
+        font-variation-settings: 'opsz' 144;
+        font-size: 78px;
+        font-weight: 460;
+        letter-spacing: -0.015em;
+        line-height: 1.04;
+        max-width: 18ch;
+      }
+
+      h1 em {
+        font-style: italic;
+        font-weight: 380;
+        color: #e0a458;
       }
 
       .name {
-        font-size: 30px;
+        font-family: 'Geist', sans-serif;
+        font-size: 28px;
         font-weight: 500;
         color: #e8e6e1;
       }
@@ -79,7 +102,7 @@
   </head>
   <body>
     <p class="eyebrow">davidagugharam.com</p>
-    <h1>Software engineering student building secure, reliable software systems.</h1>
+    <h1>Software engineering student building <em>secure, reliable</em> software systems.</h1>
     <div>
       <p class="name">David Agugharam</p>
       <p class="terminal">$ POST /payments&nbsp;&nbsp;idempotency-key: 9f2c…&nbsp;&nbsp;<b>→ 201 created</b></p>
