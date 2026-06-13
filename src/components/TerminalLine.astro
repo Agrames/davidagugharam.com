@@ -1,5 +1,5 @@
 ---
-// signature element per docs/BLUEPRINT.md section 6: types once on load,
+// signature element per docs/DESIGN.md (Motion): types once on load,
 // rests with a static cursor; static final state under reduced motion / no js
 const lines = [
   '$ POST /payments  idempotency-key: 9f2c…   → 201 created',
@@ -9,8 +9,9 @@ const lines = [
 
 <div class="terminal" data-terminal>
   <span class="sr-only">
-    Terminal log: POST /payments with idempotency key 9f2c returns 201 created.
-    Repeating the same request returns 200, duplicate ignored.
+    Final-year focus, transaction integrity, shown as a terminal log: an idempotent
+    POST /payments returns 201 created the first time, then 200 with the duplicate
+    ignored on retry.
   </span>
   <div class="lines" aria-hidden="true">
     {/* invisible copy reserves final height so typing causes no layout shift */}
@@ -28,6 +29,7 @@ const lines = [
       }
     </div>
   </div>
+  <p class="caption" aria-hidden="true"># final-year focus: transaction integrity &amp; idempotency</p>
 </div>
 
 <style>
@@ -54,6 +56,11 @@ const lines = [
   .line {
     display: block;
     white-space: pre-wrap;
+  }
+
+  .caption {
+    margin-top: 0.6rem;
+    color: var(--accent-dim);
   }
 
   .cursor {
