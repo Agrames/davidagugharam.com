@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import TerminalLine from '../components/TerminalLine.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Row from '../components/Row.astro';
 import Footer from '../components/Footer.astro';
@@ -92,9 +91,10 @@ const personSchema = {
   </Fragment>
   <Header />
   <main id="main">
-    <section id="top" class="hero" aria-label="Introduction">
+    <section id="top" class="hero ambient" aria-label="Introduction">
       <div class="wrap hero-parallax">
         <div class="hero-rise">
+          <p class="eyebrow hero-eyebrow">David Agugharam</p>
           <h1>
             Software engineering student building <em>secure, reliable</em> software
             systems.
@@ -103,7 +103,6 @@ const personSchema = {
             BSc Computer Science (Software Engineering) · University of Hertfordshire ·
             Expected May 2027 · Predicted First Class Honours
           </p>
-          <TerminalLine />
           <p class="ctas">
             <a class="btn btn-primary" href="/cv.pdf">Download CV (PDF)</a>
             <a class="btn" href="https://github.com/Agrames">GitHub</a>
@@ -196,19 +195,19 @@ const personSchema = {
     padding-block: calc(var(--header-h) + 2rem) 4rem;
   }
 
+  .hero-eyebrow {
+    margin-bottom: 1.75rem;
+  }
+
   h1 {
     font-size: var(--size-display);
-    max-width: 16ch;
+    max-width: 18ch;
   }
 
   .subline {
-    margin-top: 2rem;
+    margin-top: 2.25rem;
     max-width: 60ch;
     line-height: 1.7;
-  }
-
-  .hero :global(.terminal) {
-    margin-top: 3rem;
   }
 
   .ctas {
@@ -238,7 +237,9 @@ const personSchema = {
   }
 
   .skill-row dt {
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' var(--fr-opsz), 'wght' 440;
+    font-size: var(--size-md);
     color: var(--text);
   }
 

@@ -49,6 +49,19 @@ h2 em,
   color: var(--accent);
 }
 
+/* warm gradient on accent words where text-clip is supported */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 em,
+  h2 em,
+  .serif-italic {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
 .mono {
   font-family: var(--font-mono);
   font-size: var(--size-mono);
@@ -131,28 +144,72 @@ section {
   background: linear-gradient(var(--bg) 70%, transparent);
 }
 
-/* buttons — two CTA styles only */
+/* buttons — two CTA styles only, pill-shaped */
 .btn {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  padding: 0.7rem 1.4rem;
+  padding: 0.7rem 1.6rem;
   font-family: var(--font-mono);
   font-size: var(--size-mono);
   border: 1px solid var(--accent-dim);
-  border-radius: 2px;
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  border-radius: var(--radius-pill);
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease,
+    box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .btn:hover {
-  border-color: var(--accent);
+  border-color: transparent;
   color: var(--bg);
-  background: var(--accent);
+  background: var(--accent-gradient);
+  box-shadow: 0 8px 30px -8px var(--glow-warm), 0 0 0 1px var(--accent);
+  transform: translateY(-2px);
 }
 
 .btn-primary {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--bg);
+  background: var(--accent-gradient);
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 36px -8px var(--glow-warm);
+}
+
+/* ambient cinematic glow — warm + cool light pooled behind a section */
+.ambient {
+  position: relative;
+  isolation: isolate;
+}
+
+.ambient::before,
+.ambient::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  /* soft falloff from the gradient itself — no blur filter (cheap on mobile) */
+}
+
+.ambient::before {
+  width: 90vw;
+  height: 90vw;
+  max-width: 1000px;
+  max-height: 1000px;
+  top: -28%;
+  left: -22%;
+  background: radial-gradient(circle, var(--glow-warm) 0%, transparent 62%);
+}
+
+.ambient::after {
+  width: 72vw;
+  height: 72vw;
+  max-width: 820px;
+  max-height: 820px;
+  bottom: -22%;
+  right: -18%;
+  background: radial-gradient(circle, var(--glow-cool) 0%, transparent 62%);
 }
 
 /* underline links (footer / inline) */

@@ -6,8 +6,19 @@
   --text: #e8e6e1;
   --text-dim: #9a958c;
   --accent: #e0a458;
+  --accent-2: #e8826b;
   --accent-dim: #8a6a3f;
   --line: #2a2d2f;
+
+  /* cinematic ambient glows (warm amber + cool teal, kept low so it reads as
+     depth, not decoration) */
+  --glow-warm: rgba(224, 164, 88, 0.16);
+  --glow-cool: rgba(74, 156, 150, 0.12);
+  --accent-gradient: linear-gradient(102deg, var(--accent), var(--accent-2));
+
+  /* radii — soften the squared look */
+  --radius: 14px;
+  --radius-pill: 999px;
 
   /* type families */
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;

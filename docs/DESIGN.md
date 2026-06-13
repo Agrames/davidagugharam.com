@@ -26,12 +26,17 @@ Typography — editorial serif contrast:
 - **IBM Plex Mono** for eyebrows, meta rows, tags, dates, and the terminal line.
 
 Three families, self-hosted via Fontsource, `font-display: swap`. Display type
-clamps up to ~120px.
+clamps up to ~120px. Section row names (certifications, education) and skill
+group labels are also set in Fraunces so subsections read editorial, not
+generic. Accent words use a warm `--accent → --accent-2` gradient via
+background-clip (with a solid `--accent` fallback).
 
 Layout: 1152px max content column, continuous `--bg` page — sections are
 separated by spacing, hairline rules, and pinned mono eyebrows, never boxed
 panels. Projects are large typographic entries (index number · serif title ·
-summary · mono tags), not cards.
+summary · mono tags), not cards. CTAs are pill-shaped. A warm-amber + cool-teal
+ambient glow (`.ambient`, pure radial-gradient — no blur filter, cheap on
+mobile) pools light behind the hero for depth.
 
 ## Page order
 
@@ -44,8 +49,10 @@ The page is meant to flow. Every effect below degrades to a fully visible,
 static page under `prefers-reduced-motion: reduce` or with JavaScript disabled
 (the hidden/animated states are only armed once a `html.js` class is set).
 
-1. **Hero terminal** types once on load (~3s), then rests with a static cursor;
-   static final state under reduced motion / no JS.
+1. **Frosted-glass header** — transparent over the hero, then fades to a
+   blurred, translucent glass bar (`backdrop-filter`, `-webkit-` prefixed for
+   iOS/iPadOS) once the page is scrolled. Toggled by a `scrolled` class set
+   from a passive scroll listener.
 2. **Scroll reveals** — content fades and rises as it enters the viewport
    (one IntersectionObserver, fires once per element).
 3. **Cinematic hero scrub** — the hero drifts up and fades as you scroll past
@@ -53,6 +60,9 @@ static page under `prefers-reduced-motion: reduce` or with JavaScript disabled
    supported; otherwise it simply stays put.
 4. **Pinned section eyebrows** — each section's mono label sticks beneath the
    header while its content scrolls past, giving the page its sense of flow.
+
+The ambient hero glow is intentionally static (no looping animation) — a
+forever-running glow would repaint continuously and drain battery on phones.
 
 ## Quality floor
 

@@ -27,8 +27,11 @@ const { name, meta, detail } = Astro.props;
   }
 
   .name {
-    font-size: var(--size-md);
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' var(--fr-opsz), 'wght' 440;
+    font-size: var(--size-lg);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
     transition: color 0.25s ease;
   }
 
