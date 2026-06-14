@@ -74,7 +74,9 @@ fully visible if JS never runs.
 ## Quality floor
 
 - WCAG AA contrast; visible 2px accent focus rings; skip link first in DOM;
-  semantic landmarks; one `h1`; touch targets ≥ 44px; reduced-motion honoured.
+  semantic landmarks; one `h1`; touch targets ≥ 44px; `touch-action:
+  manipulation` (no 300ms tap delay); micro-interactions ≤ 300ms;
+  reduced-motion honoured.
 - Lighthouse: accessibility, best-practices and SEO ≥ 95 (CI errors).
   Performance is a CI warning — the interactive experience ships React + Framer
   Motion (~110 KB gzipped) by design.

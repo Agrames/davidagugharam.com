@@ -108,6 +108,14 @@ a:hover {
   color: var(--accent);
 }
 
+/* remove the 300ms mobile tap delay on interactive elements */
+a,
+button,
+.btn,
+.chip {
+  touch-action: manipulation;
+}
+
 /* focus */
 :focus-visible {
   outline: 2px solid var(--accent);
