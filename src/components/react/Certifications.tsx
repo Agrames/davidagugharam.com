@@ -1,4 +1,6 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { LazyMotion, m, useReducedMotion } from 'motion/react';
+
+const features = () => import('./motion-features').then((mod) => mod.default);
 
 interface Cert {
   name: string;
@@ -8,9 +10,10 @@ interface Cert {
 export default function Certifications({ certs }: { certs: Cert[] }) {
   const reduce = useReducedMotion();
   return (
+    <LazyMotion features={features} strict>
     <div className="cert-grid">
       {certs.map((c, i) => (
-        <motion.div
+        <m.div
           key={c.name}
           className="cert-card"
           data-reveal
@@ -23,8 +26,9 @@ export default function Certifications({ certs }: { certs: Cert[] }) {
           <span className="cert-mark" aria-hidden="true" />
           <h3 className="cert-name">{c.name}</h3>
           <span className="cert-date mono">{c.meta}</span>
-        </motion.div>
+        </m.div>
       ))}
     </div>
+    </LazyMotion>
   );
 }

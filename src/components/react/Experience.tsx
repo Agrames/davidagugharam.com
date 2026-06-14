@@ -1,4 +1,6 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { LazyMotion, m, useReducedMotion } from 'motion/react';
+
+const features = () => import('./motion-features').then((mod) => mod.default);
 
 interface Item {
   name: string;
@@ -10,10 +12,11 @@ interface Item {
 export default function Experience({ items }: { items: Item[] }) {
   const reduce = useReducedMotion();
   return (
+    <LazyMotion features={features} strict>
     <div className="timeline">
       <span className="tl-line" aria-hidden="true" />
       {items.map((it, i) => (
-        <motion.div
+        <m.div
           key={it.name}
           className={`tl-item${it.highlight ? ' is-highlight' : ''}`}
           data-reveal
@@ -23,7 +26,7 @@ export default function Experience({ items }: { items: Item[] }) {
           transition={{ type: 'spring', stiffness: 120, damping: 20, delay: i * 0.06 }}
         >
           <span className="tl-dot" aria-hidden="true" />
-          <motion.div
+          <m.div
             className="tl-card"
             whileHover={reduce ? undefined : { y: -6 }}
             transition={{ type: 'spring', stiffness: 250, damping: 18 }}
@@ -33,9 +36,10 @@ export default function Experience({ items }: { items: Item[] }) {
               <span className="tl-meta mono">{it.meta}</span>
             </div>
             {it.detail && <p className="tl-detail">{it.detail}</p>}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       ))}
     </div>
+    </LazyMotion>
   );
 }

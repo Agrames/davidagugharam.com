@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, LazyMotion, m, useReducedMotion } from 'motion/react';
+
+const features = () => import('./motion-features').then((mod) => mod.default);
 
 const PHRASES = [
   'Building scalable software.',
@@ -22,6 +24,7 @@ export default function RotatingText() {
   }, [reduce]);
 
   return (
+    <LazyMotion features={features} strict>
     <p className="rotating">
       {/* one concise, static line for assistive tech — the visual cycles */}
       <span className="sr-only">
@@ -30,7 +33,7 @@ export default function RotatingText() {
       </span>
       <span className="rotating-stage" aria-hidden="true">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.span
+          <m.span
             key={i}
             className="rotating-text accent-text"
             initial={reduce ? false : { y: '0.7em', opacity: 0 }}
@@ -39,9 +42,10 @@ export default function RotatingText() {
             transition={{ type: 'spring', stiffness: 320, damping: 30 }}
           >
             {PHRASES[i]}
-          </motion.span>
+          </m.span>
         </AnimatePresence>
       </span>
     </p>
+    </LazyMotion>
   );
 }

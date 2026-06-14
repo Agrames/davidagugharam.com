@@ -1,12 +1,15 @@
 import { useRef } from 'react';
 import {
-  motion,
+  LazyMotion,
+  m,
   useMotionValue,
   useSpring,
   useTransform,
   useReducedMotion,
   type MotionStyle,
 } from 'motion/react';
+
+const features = () => import('./motion-features').then((mod) => mod.default);
 
 interface Project {
   num: number;
@@ -20,17 +23,20 @@ interface Project {
 
 export default function Projects({ projects }: { projects: Project[] }) {
   return (
-    <div className="proj-list">
-      {projects.map((p, i) => (
-        <ProjectItem key={p.num} p={p} index={i} />
-      ))}
-    </div>
+    <LazyMotion features={features} strict>
+      <div className="proj-list">
+        {projects.map((p, i) => (
+          <ProjectItem key={p.num} p={p} index={i} />
+        ))}
+      </div>
+    </LazyMotion>
   );
 }
 
 function ProjectItem({ p, index }: { p: Project; index: number }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement | null>(null);
+  const rectRef = useRef<DOMRect | null>(null);
 
   // pointer-driven tilt for depth
   const mx = useMotionValue(0.5);
@@ -46,18 +52,22 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
   const glowX = useTransform(mx, [0, 1], ['0%', '100%']);
   const glowY = useTransform(my, [0, 1], ['0%', '100%']);
 
+  const onEnter = () => {
+    if (!reduce && ref.current) rectRef.current = ref.current.getBoundingClientRect();
+  };
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (reduce || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
+    const r = rectRef.current;
+    if (reduce || !r) return;
     mx.set((e.clientX - r.left) / r.width);
     my.set((e.clientY - r.top) / r.height);
   };
   const onLeave = () => {
+    rectRef.current = null;
     mx.set(0.5);
     my.set(0.5);
   };
 
-  const Wrapper = p.repo ? motion.a : motion.div;
+  const Wrapper = p.repo ? m.a : m.div;
   const interactiveProps = p.repo
     ? { href: p.repo, target: '_blank', rel: 'noreferrer' }
     : {};
@@ -67,7 +77,7 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
     : { rotateX, rotateY, transformPerspective: 1000 };
 
   return (
-    <motion.div
+    <m.div
       className={`proj${p.compact ? ' proj-compact' : ''}`}
       initial={reduce ? false : { opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -78,6 +88,7 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
       <Wrapper
         ref={ref as never}
         className="proj-card"
+        onPointerEnter={onEnter}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         whileHover={reduce ? undefined : { y: -8 }}
@@ -86,7 +97,7 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
         {...interactiveProps}
       >
         {!reduce && (
-          <motion.span
+          <m.span
             className="proj-spot"
             aria-hidden="true"
             style={{ ['--gx' as string]: glowX, ['--gy' as string]: glowY }}
@@ -103,6 +114,6 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
           {p.repo && <span className="proj-cta">view code →</span>}
         </span>
       </Wrapper>
-    </motion.div>
+    </m.div>
   );
 }

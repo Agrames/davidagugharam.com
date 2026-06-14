@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, LazyMotion, m, useReducedMotion } from 'motion/react';
+
+const features = () => import('./motion-features').then((mod) => mod.default);
 
 // order matches the on-page scroll order so the active indicator tracks correctly
 const LINKS = [
@@ -19,31 +21,58 @@ export default function FloatingNav() {
   const [brandHover, setBrandHover] = useState(false);
   const NAME = 'David Agugharam';
 
-  // single scroll handler drives both the glass state and the active section.
-  // active = the last section whose top has crossed ~40% of the viewport, so it
-  // matches what's actually on screen; forced to the last link near page bottom.
+  // Drives the glass state + active section. Section offsets are measured once
+  // (and on resize / after fonts settle) and cached, so the scroll handler does
+  // zero layout reads per frame — it's rAF-throttled and just compares numbers.
   useEffect(() => {
     const ids = LINKS.map((l) => l.href.slice(1));
-    const onScroll = () => {
+    let tops: { id: string; top: number }[] = [];
+    let ticking = false;
+
+    const measure = () => {
+      tops = ids
+        .map((id) => {
+          const el = document.getElementById(id);
+          return el ? { id, top: el.getBoundingClientRect().top + window.scrollY } : null;
+        })
+        .filter((t): t is { id: string; top: number } => t !== null);
+    };
+
+    const update = () => {
+      ticking = false;
       setScrolled(window.scrollY > 16);
-      const line = window.innerHeight * 0.4;
+      const refY = window.scrollY + window.innerHeight * 0.4;
       let current = '';
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = `#${id}`;
-      }
+      for (const t of tops) if (t.top <= refY) current = `#${t.id}`;
       const atBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 4;
-      if (atBottom) current = `#${ids[ids.length - 1]}`;
+      if (atBottom && tops.length) current = `#${tops[tops.length - 1].id}`;
       setActive(current);
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    const onResize = () => {
+      measure();
+      update();
+    };
+
+    measure();
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    // re-measure once fonts/layout have settled
+    const settle = window.setTimeout(onResize, 600);
+
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
+      window.clearTimeout(settle);
     };
   }, []);
 
@@ -51,7 +80,8 @@ export default function FloatingNav() {
   const pillOn = hovered ?? active;
 
   return (
-    <motion.div
+    <LazyMotion features={features} strict>
+    <m.div
       className="fn-wrap"
       initial={reduce ? false : { y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -66,7 +96,7 @@ export default function FloatingNav() {
           onMouseLeave={() => setBrandHover(false)}
         >
           {NAME.split('').map((ch, i) => (
-            <motion.span
+            <m.span
               key={i}
               aria-hidden="true"
               style={{ whiteSpace: 'pre' }}
@@ -74,7 +104,7 @@ export default function FloatingNav() {
               transition={{ duration: 0.18, delay: brandHover && !reduce ? i * 0.025 : 0 }}
             >
               {ch}
-            </motion.span>
+            </m.span>
           ))}
         </a>
 
@@ -87,7 +117,7 @@ export default function FloatingNav() {
               onMouseEnter={() => setHovered(l.href)}
             >
               {pillOn === l.href && (
-                <motion.span
+                <m.span
                   className="fn-pill"
                   layoutId="fn-pill"
                   aria-hidden="true"
@@ -122,7 +152,7 @@ export default function FloatingNav() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             className="fn-menu"
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -137,9 +167,10 @@ export default function FloatingNav() {
             <a href="/cv.pdf" className="fn-menu-cv" onClick={() => setOpen(false)}>
               Download CV
             </a>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </m.div>
+    </LazyMotion>
   );
 }

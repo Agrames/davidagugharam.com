@@ -1,4 +1,6 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { LazyMotion, m, useReducedMotion } from 'motion/react';
+
+const features = () => import('./motion-features').then((mod) => mod.default);
 
 interface SkillGroup {
   group: string;
@@ -8,9 +10,10 @@ interface SkillGroup {
 export default function Skills({ groups }: { groups: SkillGroup[] }) {
   const reduce = useReducedMotion();
   return (
+    <LazyMotion features={features} strict>
     <div className="skills">
       {groups.map((g, gi) => (
-        <motion.div
+        <m.div
           key={g.group}
           className="skill-row"
           data-reveal
@@ -22,18 +25,19 @@ export default function Skills({ groups }: { groups: SkillGroup[] }) {
           <h3 className="skill-label">{g.group}</h3>
           <ul className="skill-chips">
             {g.items.split(', ').map((s) => (
-              <motion.li
+              <m.li
                 key={s}
                 className="chip"
                 whileHover={reduce ? undefined : { y: -3 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 18 }}
               >
                 {s}
-              </motion.li>
+              </m.li>
             ))}
           </ul>
-        </motion.div>
+        </m.div>
       ))}
     </div>
+    </LazyMotion>
   );
 }
