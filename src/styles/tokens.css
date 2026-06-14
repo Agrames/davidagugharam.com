@@ -7,7 +7,7 @@
   --surface-2: #1b1f22;
   --text: #f0eee9;
   --text-dim: #a6a199;
-  --text-mute: #6f6b64;
+  --text-mute: #8c877e;
   --accent: #e0a458;
   --accent-2: #e8826b;
   --accent-dim: #8a6a3f;
@@ -37,8 +37,8 @@
   --size-md: 1.25rem;
   --size-lg: 1.625rem;
   --size-xl: 2.5rem;
-  --size-2xl: clamp(2.25rem, 1rem + 5.5vw, 4rem);
-  --size-display: clamp(2.75rem, 0.5rem + 8.5vw, 7rem);
+  --size-2xl: clamp(1.9rem, 1rem + 4vw, 3.25rem);
+  --size-display: clamp(2.1rem, 1rem + 4.6vw, 4.5rem);
 
   /* layout */
   --content-max: 72rem;

@@ -178,8 +178,10 @@ const personSchema = {
   .hero {
     min-height: 100svh;
     display: flex;
-    align-items: center;
-    padding-block: calc(var(--header-h) + 4rem) 4rem;
+    /* `safe` keeps the top from clipping when content is taller than the
+       viewport (short phones); falls back to center where unsupported */
+    align-items: safe center;
+    padding-block: calc(var(--header-h) + 2.25rem) 3rem;
   }
 
   .hero-rise {
@@ -203,13 +205,15 @@ const personSchema = {
 
   h1 {
     font-size: var(--size-display);
-    max-width: 20ch;
+    max-width: 18ch;
+    line-height: 1.05;
   }
 
   .subline {
-    margin-top: 2rem;
+    margin-top: 1.75rem;
     max-width: 60ch;
     line-height: 1.7;
+    font-size: var(--size-mono);
   }
 
   .ctas {

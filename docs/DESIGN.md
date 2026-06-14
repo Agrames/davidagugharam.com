@@ -35,8 +35,11 @@ Typography — distinctive display + clean sans (no mono):
   tags, chips) via the `--font-label` token. Eyebrows are uppercase, letter-spaced
   grey Geist.
 
-`font-display: swap`. Display type clamps up to ~112px. CTAs and chips are
-pill-shaped; cards use 16–24px radii on subtle surface gradients with 1px borders.
+`font-display: swap`. Display type clamps up to ~72px (sized so the hero fits a
+single viewport on phones without clipping — the hero uses `align-items: safe
+center`). CTAs and chips are pill-shaped; cards use 16–24px radii on subtle
+surface gradients with 1px borders. All text holds WCAG AA contrast (grey labels
+≥ 5.3:1 on the background).
 
 ## Page order
 
