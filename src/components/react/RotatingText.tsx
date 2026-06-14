@@ -32,7 +32,7 @@ export default function RotatingText() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={i}
-            className="rotating-text"
+            className="rotating-text accent-text"
             initial={reduce ? false : { y: '0.7em', opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { y: '-0.7em', opacity: 0 }}
