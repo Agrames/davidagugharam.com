@@ -43,7 +43,7 @@
   /* layout */
   --content-max: 72rem;
   --header-h: 64px;
-  --space-section: clamp(7rem, 5rem + 12vw, 15rem);
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
   --space-block: 2rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
 

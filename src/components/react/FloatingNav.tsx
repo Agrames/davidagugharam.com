@@ -14,6 +14,8 @@ export default function FloatingNav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>('');
   const [hovered, setHovered] = useState<string | null>(null);
+  const [brandHover, setBrandHover] = useState(false);
+  const NAME = 'David Agugharam';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -52,8 +54,24 @@ export default function FloatingNav() {
       transition={{ type: 'spring', stiffness: 240, damping: 24, delay: 0.15 }}
     >
       <nav className={`fn${scrolled ? ' is-scrolled' : ''}`} aria-label="Primary">
-        <a href="#top" className="fn-brand">
-          David&nbsp;Agugharam
+        <a
+          href="#top"
+          className="fn-brand"
+          aria-label="David Agugharam, back to top"
+          onMouseEnter={() => setBrandHover(true)}
+          onMouseLeave={() => setBrandHover(false)}
+        >
+          {NAME.split('').map((ch, i) => (
+            <motion.span
+              key={i}
+              aria-hidden="true"
+              style={{ whiteSpace: 'pre' }}
+              animate={{ color: brandHover ? '#e0a458' : '#f0eee9' }}
+              transition={{ duration: 0.18, delay: brandHover && !reduce ? i * 0.025 : 0 }}
+            >
+              {ch}
+            </motion.span>
+          ))}
         </a>
 
         <div className="fn-links" onMouseLeave={() => setHovered(null)}>
