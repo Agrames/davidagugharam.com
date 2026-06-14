@@ -1,14 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import Row from '../components/Row.astro';
 import Footer from '../components/Footer.astro';
+import FloatingNav from '../components/react/FloatingNav.tsx';
+import RotatingText from '../components/react/RotatingText.tsx';
+import Projects from '../components/react/Projects.tsx';
+import Certifications from '../components/react/Certifications.tsx';
+import Skills from '../components/react/Skills.tsx';
+import Experience from '../components/react/Experience.tsx';
 
-const projects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((p) => ({
+    num: p.data.order,
+    title: p.data.title,
+    summary: p.data.summary,
+    tags: p.data.tags,
+    dates: p.data.dates,
+    repo: p.data.repo,
+    compact: p.data.compact,
+  }));
 
 // wording below mirrors cv.pdf exactly - zero drift is a release gate
 const certifications = [
@@ -39,6 +50,25 @@ const skills = [
   },
 ];
 
+const experience = [
+  {
+    name: 'University of Hertfordshire — BSc Computer Science (Software Engineering)',
+    meta: 'Expected May 2027',
+    detail: 'Predicted First Class Honours',
+    highlight: true,
+  },
+  {
+    name: 'Aptech — Website Developer',
+    meta: 'Oct – Dec 2023',
+    detail:
+      'Front-end components delivered to deadline in a small remote team; wrote onboarding docs',
+  },
+  {
+    name: 'British Heart Foundation — Retail Volunteer',
+    meta: 'Apr – Jun 2024',
+  },
+];
+
 const description =
   'Software engineering student building secure, reliable software systems. ' +
   'Spring Boot, Java, Python · ISC2 Certified in Cybersecurity · networking & access control. ' +
@@ -60,12 +90,7 @@ const personSchema = {
     '@type': 'CollegeOrUniversity',
     name: 'University of Hertfordshire',
   },
-  knowsAbout: [
-    'software engineering',
-    'cybersecurity',
-    'networking',
-    'Spring Boot',
-  ],
+  knowsAbout: ['software engineering', 'cybersecurity', 'networking', 'Spring Boot'],
 };
 ---
 
@@ -86,28 +111,29 @@ const personSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#101213" />
+    <meta name="theme-color" content="#0d0f10" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
   </Fragment>
-  <Header />
+
+  <FloatingNav client:load />
+
   <main id="main">
     <section id="top" class="hero ambient" aria-label="Introduction">
-      <div class="wrap hero-parallax">
-        <div class="hero-rise">
-          <p class="eyebrow hero-eyebrow">David Agugharam</p>
-          <h1>
-            Software engineering student building <em>secure, reliable</em> software
-            systems.
-          </h1>
-          <p class="mono subline">
-            BSc Computer Science (Software Engineering) · University of Hertfordshire ·
-            Expected May 2027 · Predicted First Class Honours
-          </p>
-          <p class="ctas">
-            <a class="btn btn-primary" href="/cv.pdf">Download CV (PDF)</a>
-            <a class="btn" href="https://github.com/Agrames">GitHub</a>
-          </p>
-        </div>
+      <div class="wrap hero-rise">
+        <p class="eyebrow hero-eyebrow">David Agugharam</p>
+        <h1>
+          Software engineering student building
+          <span class="accent-text">secure, reliable</span> software systems.
+        </h1>
+        <RotatingText client:load />
+        <p class="mono subline">
+          BSc Computer Science (Software Engineering) · University of Hertfordshire ·
+          Expected May 2027 · Predicted First Class Honours
+        </p>
+        <p class="ctas">
+          <a class="btn btn-primary" href="/cv.pdf">Download CV (PDF)</a>
+          <a class="btn" href="https://github.com/Agrames">GitHub</a>
+        </p>
       </div>
     </section>
 
@@ -116,21 +142,7 @@ const personSchema = {
         <div class="section-head">
           <h2 class="eyebrow" id="projects-heading">Selected projects</h2>
         </div>
-        <div class="projects-list">
-          {
-            projects.map((project) => (
-              <ProjectCard
-                num={project.data.order}
-                title={project.data.title}
-                summary={project.data.summary}
-                tags={project.data.tags}
-                dates={project.data.dates}
-                repo={project.data.repo}
-                compact={project.data.compact}
-              />
-            ))
-          }
-        </div>
+        <Projects client:visible projects={projects} />
       </div>
     </section>
 
@@ -139,9 +151,7 @@ const personSchema = {
         <div class="section-head">
           <h2 class="eyebrow" id="certifications-heading">Certifications</h2>
         </div>
-        <div class="rows">
-          {certifications.map((cert) => <Row name={cert.name} meta={cert.meta} />)}
-        </div>
+        <Certifications client:visible certs={certifications} />
       </div>
     </section>
 
@@ -150,40 +160,20 @@ const personSchema = {
         <div class="section-head">
           <h2 class="eyebrow" id="skills-heading">Skills</h2>
         </div>
-        <dl class="skills">
-          {
-            skills.map((row) => (
-              <div class="skill-row reveal">
-                <dt class="mono">{row.group}</dt>
-                <dd>{row.items}</dd>
-              </div>
-            ))
-          }
-        </dl>
+        <Skills client:visible groups={skills} />
       </div>
     </section>
 
-    <section id="education" aria-labelledby="education-heading">
+    <section id="experience" aria-labelledby="experience-heading">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="eyebrow" id="education-heading">Education &amp; experience</h2>
+          <h2 class="eyebrow" id="experience-heading">Education &amp; experience</h2>
         </div>
-        <div class="rows">
-          <Row
-            name="University of Hertfordshire — BSc Computer Science (Software Engineering)"
-            meta="Expected May 2027"
-            detail="Predicted First Class Honours"
-          />
-          <Row
-            name="Aptech — Website Developer"
-            meta="Oct – Dec 2023"
-            detail="Front-end components delivered to deadline in a small remote team; wrote onboarding docs"
-          />
-          <Row name="British Heart Foundation — Retail Volunteer" meta="Apr – Jun 2024" />
-        </div>
+        <Experience client:visible items={experience} />
       </div>
     </section>
   </main>
+
   <Footer />
 </Base>
 
@@ -192,7 +182,22 @@ const personSchema = {
     min-height: 100svh;
     display: flex;
     align-items: center;
-    padding-block: calc(var(--header-h) + 2rem) 4rem;
+    padding-block: calc(var(--header-h) + 4rem) 4rem;
+  }
+
+  .hero-rise {
+    animation: hero-in 0.9s var(--ease-spring) both;
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .hero-eyebrow {
@@ -201,11 +206,11 @@ const personSchema = {
 
   h1 {
     font-size: var(--size-display);
-    max-width: 18ch;
+    max-width: 20ch;
   }
 
   .subline {
-    margin-top: 2.25rem;
+    margin-top: 2rem;
     max-width: 60ch;
     line-height: 1.7;
   }
@@ -214,44 +219,10 @@ const personSchema = {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-top: 3rem;
+    margin-top: 2.75rem;
   }
 
-  .rows,
-  .projects-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .skills {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .skill-row {
-    display: grid;
-    grid-template-columns: 16rem 1fr;
-    gap: 0.5rem 2.5rem;
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .skill-row dt {
-    font-family: var(--font-display);
-    font-variation-settings: 'opsz' var(--fr-opsz), 'wght' 440;
-    font-size: var(--size-md);
-    color: var(--text);
-  }
-
-  .skill-row dd {
-    color: var(--text-dim);
-    font-size: var(--size-md);
-  }
-
-  @media (max-width: 680px) {
-    .skill-row {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-    }
+  .section-head {
+    padding-block: 0 2.5rem;
   }
 </style>

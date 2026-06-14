@@ -1,48 +1,56 @@
 /* design tokens per docs/DESIGN.md - everything derives from these */
 :root {
   /* colour */
-  --bg: #101213;
-  --surface: #181b1d;
-  --text: #e8e6e1;
-  --text-dim: #9a958c;
+  --bg: #0d0f10;
+  --bg-2: #121517;
+  --surface: #15181a;
+  --surface-2: #1b1f22;
+  --text: #f0eee9;
+  --text-dim: #a6a199;
+  --text-mute: #6f6b64;
   --accent: #e0a458;
   --accent-2: #e8826b;
   --accent-dim: #8a6a3f;
-  --line: #2a2d2f;
+  --line: #24282b;
+  --line-strong: #34393d;
 
-  /* cinematic ambient glows (warm amber + cool teal, kept low so it reads as
-     depth, not decoration) */
+  /* cinematic ambient glows (warm amber + cool teal) */
   --glow-warm: rgba(224, 164, 88, 0.16);
   --glow-cool: rgba(74, 156, 150, 0.12);
   --accent-gradient: linear-gradient(102deg, var(--accent), var(--accent-2));
 
-  /* radii — soften the squared look */
-  --radius: 14px;
-  --radius-pill: 999px;
+  /* glass */
+  --glass-bg: rgba(20, 23, 25, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
 
   /* type families */
-  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-display: 'Clash Display', 'Geist Variable', system-ui, sans-serif;
   --font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
 
-  /* fraunces variation axes for display type (high optical size = high contrast) */
-  --fr-opsz: 144;
-  --fr-wght: 460;
-
-  /* scale: cinematic display tops out large; body stays readable */
+  /* scale */
   --size-xs: 0.78125rem;
   --size-mono: 0.875rem;
   --size-base: 1.0625rem;
   --size-md: 1.25rem;
   --size-lg: 1.625rem;
   --size-xl: 2.5rem;
-  --size-2xl: clamp(2.5rem, 1rem + 6vw, 4.5rem);
-  --size-display: clamp(2.75rem, 0.5rem + 9vw, 7.5rem);
+  --size-2xl: clamp(2.25rem, 1rem + 5.5vw, 4rem);
+  --size-display: clamp(2.75rem, 0.5rem + 8.5vw, 7rem);
 
   /* layout */
   --content-max: 72rem;
-  --header-h: 60px;
-  --space-section: clamp(7rem, 5rem + 12vw, 16rem);
+  --header-h: 64px;
+  --space-section: clamp(7rem, 5rem + 12vw, 15rem);
   --space-block: 2rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
+
+  /* radii */
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* spring-ish easing for CSS micro-interactions */
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
 }
