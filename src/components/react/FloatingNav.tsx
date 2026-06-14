@@ -13,6 +13,7 @@ export default function FloatingNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>('');
+  const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -40,10 +41,13 @@ export default function FloatingNav() {
     return () => obs.disconnect();
   }, []);
 
+  // the glass pill rests on the hovered link, or the active section
+  const pillOn = hovered ?? active;
+
   return (
     <motion.div
       className="fn-wrap"
-      initial={reduce ? false : { y: -20, opacity: 0 }}
+      initial={reduce ? false : { y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 240, damping: 24, delay: 0.15 }}
     >
@@ -52,14 +56,27 @@ export default function FloatingNav() {
           David&nbsp;Agugharam
         </a>
 
-        <div className="fn-links">
+        <div className="fn-links" onMouseLeave={() => setHovered(null)}>
           {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
               className={`fn-link${active === l.href ? ' is-active' : ''}`}
+              onMouseEnter={() => setHovered(l.href)}
             >
-              {l.label}
+              {pillOn === l.href && (
+                <motion.span
+                  className="fn-pill"
+                  layoutId="fn-pill"
+                  aria-hidden="true"
+                  transition={
+                    reduce
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 380, damping: 32 }
+                  }
+                />
+              )}
+              <span className="fn-link-label">{l.label}</span>
             </a>
           ))}
         </div>

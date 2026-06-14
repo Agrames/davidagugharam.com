@@ -6,7 +6,6 @@ const PHRASES = [
   'Interested in AI and machine learning.',
   'Turning ideas into products.',
   'Networking enthusiast.',
-  'Open to placement opportunities.',
   'Loves solving complex problems.',
   'Always learning new technologies.',
   'Enjoys analysing systems and workflows.',
@@ -26,14 +25,14 @@ export default function RotatingText() {
     <p className="rotating">
       {/* one concise, static line for assistive tech — the visual cycles */}
       <span className="sr-only">
-        Building scalable software, interested in AI and machine learning, open to
-        placement opportunities.
+        Building scalable software; interested in AI and machine learning; always
+        learning new technologies.
       </span>
       <span className="rotating-stage" aria-hidden="true">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={i}
-            className="rotating-text accent-text"
+            className="rotating-text"
             initial={reduce ? false : { y: '0.7em', opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { y: '-0.7em', opacity: 0 }}

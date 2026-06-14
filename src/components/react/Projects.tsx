@@ -93,9 +93,7 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
           />
         )}
         <span className="proj-top mono">
-          <span className="proj-num accent-text">
-            {String(p.num).padStart(2, '0')}
-          </span>
+          <span className="proj-num">{String(p.num).padStart(2, '0')}</span>
           <span className="proj-dates">{p.dates}</span>
         </span>
         <h3 className="proj-title">{p.title}</h3>

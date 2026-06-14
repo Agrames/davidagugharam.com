@@ -16,12 +16,6 @@
           format('woff2-variations');
         font-weight: 100 900;
       }
-      @font-face {
-        font-family: 'IBM Plex Mono';
-        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2')
-          format('woff2');
-        font-weight: 400;
-      }
 
       * {
         margin: 0;
@@ -32,8 +26,7 @@
         width: 1200px;
         height: 630px;
         padding: 76px 80px;
-        background: radial-gradient(60% 70% at 8% 0%, rgba(224, 164, 88, 0.2), transparent 70%),
-          radial-gradient(55% 65% at 100% 100%, rgba(74, 156, 150, 0.18), transparent 70%),
+        background: radial-gradient(70% 80% at 12% -10%, rgba(255, 255, 255, 0.06), transparent 60%),
           #0d0f10;
         color: #f0eee9;
         font-family: 'Geist', sans-serif;
@@ -44,11 +37,12 @@
       }
 
       .eyebrow {
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 22px;
-        letter-spacing: 0.2em;
+        font-family: 'Geist', sans-serif;
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #e0a458;
+        color: #6f6b64;
       }
 
       h1 {
@@ -58,13 +52,7 @@
         letter-spacing: -0.02em;
         line-height: 1.02;
         max-width: 17ch;
-      }
-
-      h1 span {
-        background: linear-gradient(102deg, #e0a458, #e8826b);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
+        color: #f0eee9;
       }
 
       .name {
@@ -75,19 +63,24 @@
       }
 
       .context {
-        font-family: 'IBM Plex Mono', monospace;
+        font-family: 'Geist', sans-serif;
         font-size: 20px;
         color: #a6a199;
         margin-top: 8px;
+      }
+
+      .context b {
+        color: #e0a458;
+        font-weight: 500;
       }
     </style>
   </head>
   <body>
     <p class="eyebrow">davidagugharam.com</p>
-    <h1>Software engineering student building <span>secure, reliable</span> software systems.</h1>
+    <h1>Software engineering student building secure, reliable software systems.</h1>
     <div>
       <p class="name">David Agugharam</p>
-      <p class="context">Software Engineering · ISC2 Certified in Cybersecurity</p>
+      <p class="context">Software Engineering · <b>ISC2 Certified in Cybersecurity</b></p>
     </div>
   </body>
 </html>

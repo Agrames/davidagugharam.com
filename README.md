@@ -16,8 +16,8 @@ security headers.
   pointer-tilt depth
 - Vanilla CSS with design tokens in [src/styles/tokens.css](src/styles/tokens.css) —
   no CSS framework; token discipline is clearer in raw CSS at this size
-- Self-hosted type — Clash Display (Fontshare) + Geist + IBM Plex Mono (Fontsource),
-  no CDN requests
+- Self-hosted type — Clash Display (Fontshare) for headings, Geist (Fontsource) for
+  body and all UI labels; no CDN requests
 - Cloudflare Pages — push to `main` deploys production; PRs get preview URLs
 
 ## Architecture notes

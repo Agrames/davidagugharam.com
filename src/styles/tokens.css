@@ -14,9 +14,10 @@
   --line: #24282b;
   --line-strong: #34393d;
 
-  /* cinematic ambient glows (warm amber + cool teal) */
-  --glow-warm: rgba(224, 164, 88, 0.16);
-  --glow-cool: rgba(74, 156, 150, 0.12);
+  /* subtle, near-monochrome ambient — a faint warm whisper, not a wash */
+  --glow-warm: rgba(224, 164, 88, 0.06);
+  --glow-cool: rgba(150, 160, 175, 0.05);
+  --glow-neutral: rgba(255, 255, 255, 0.06);
   --accent-gradient: linear-gradient(102deg, var(--accent), var(--accent-2));
 
   /* glass */
@@ -24,10 +25,10 @@
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-highlight: rgba(255, 255, 255, 0.06);
 
-  /* type families */
+  /* type families — Clash Display headings, Geist everywhere else (no mono) */
   --font-display: 'Clash Display', 'Geist Variable', system-ui, sans-serif;
   --font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --font-label: 'Geist Variable', system-ui, sans-serif;
 
   /* scale */
   --size-xs: 0.78125rem;

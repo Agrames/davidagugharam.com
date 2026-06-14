@@ -21,20 +21,22 @@ Defined in [src/styles/tokens.css](../src/styles/tokens.css).
 --glass-bg / --glass-border / --glass-highlight   floating-nav glass
 ```
 
-Accent words use the warm `--accent → --accent-2` gradient (`.accent-text`, via
-background-clip with a solid fallback). Warm-amber + cool-teal ambient glow
-(`.ambient`, pure radial-gradient — no blur filter, cheap on mobile) pools light
-behind the hero.
+Near-monochrome, Vercel-inspired: white/grey on near-black, 1px hairline borders,
+subtle neutral glows. Amber (`--accent`) is used sparingly — link hover, the
+active-nav indicator, the highlighted current-degree dot — never on the headline,
+buttons or card fills. The primary CTA and CV button are solid white pills with
+dark text. The hero ambient glow is a faint near-white whisper, not a wash.
 
-Typography — distinctive display + clean sans:
+Typography — distinctive display + clean sans (no mono):
 
 - **Clash Display** (Fontshare, self-hosted in `public/fonts/`) for all display
-  headings, the nav brand, and the footer email — bold, modern, branded.
-- **Geist** (Fontsource) for body and UI.
-- **IBM Plex Mono** for eyebrows, meta rows, tags and dates.
+  headings, the nav brand and the footer email — bold, modern, branded.
+- **Geist** (Fontsource) for body and *all* UI labels (subline, eyebrows, dates,
+  tags, chips) via the `--font-label` token. Eyebrows are uppercase, letter-spaced
+  grey Geist.
 
 `font-display: swap`. Display type clamps up to ~112px. CTAs and chips are
-pill-shaped; cards use 16–24px radii on subtle surface gradients.
+pill-shaped; cards use 16–24px radii on subtle surface gradients with 1px borders.
 
 ## Page order
 
@@ -49,12 +51,13 @@ hydrate. Every animation honours `prefers-reduced-motion` via Framer Motion's
 `useReducedMotion`, and a `<noscript>` rule keeps every `[data-reveal]` element
 fully visible if JS never runs.
 
-1. **Floating glass nav** (`FloatingNav.tsx`, `client:load`) — a detached pill
-   with Apple-style glass (translucent + `backdrop-filter` blur + soft border +
-   inset highlight; `-webkit-` prefixed for iOS/iPadOS). Condenses and deepens
-   its glass on scroll; spring entrance; scrollspy active-link dot; collapses to
-   a glass dropdown menu on mobile.
-2. **Rotating hero text** (`RotatingText.tsx`, `client:load`) — cycles eight
+1. **Floating glass nav** (`FloatingNav.tsx`, `client:load`) — a compact detached
+   pill with Apple-style glass (translucent + `backdrop-filter` blur + soft border
+   + inset highlight; `-webkit-` prefixed for iOS/iPadOS). A frosted **glass pill
+   slides between menu items** on hover and rests on the active section (Framer
+   shared-layout `layoutId`). Deepens its glass on scroll; collapses to a glass
+   dropdown menu on mobile. CV button is a white pill.
+2. **Rotating hero text** (`RotatingText.tsx`, `client:load`) — cycles seven
    statements with a spring slide/fade (`AnimatePresence`). A concise static
    line is exposed to assistive tech; the visual is `aria-hidden`.
 3. **Project showcase** (`Projects.tsx`, `client:visible`) — cards reveal on
