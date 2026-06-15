@@ -1,0 +1,11 @@
+{
+  // Static site served by Cloudflare Workers Assets — no SSR adapter needed.
+  // Having this config present stops Cloudflare's build from auto-adding the
+  // @astrojs/cloudflare adapter (which pulled in a missing prismjs dependency).
+  "name": "davidagugharam",
+  "compatibility_date": "2025-06-15",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
