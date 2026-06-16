@@ -10,7 +10,7 @@ me, shows the projects I've built, lists my skills, and gives ways to get in tou
 A fast, modern, single-page website with a clean dark design and smooth animations.
 It's the page recruiters and contacts land on from my CV or LinkedIn.
 
-## How it works (in plain terms)
+## How it works
 
 - It's a **static website** — quick to load, with no logins or database, so there's
   very little that can break.
