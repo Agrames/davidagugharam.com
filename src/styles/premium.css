@@ -638,123 +638,83 @@
   }
 }
 
-/* ============================ experience timeline ============================ */
-.timeline {
+/* ===================== education & experience (clean list) ===================== */
+.exp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-item {
   position: relative;
-  padding-left: 2rem;
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.4rem 2.5rem;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
 }
 
-/* rail with a light pulse flowing down it (the "info flow" motif) */
-.tl-line {
-  position: absolute;
-  left: 5px;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(var(--line-strong), var(--line) 55%, transparent);
-  overflow: hidden;
-}
-
-.tl-line::after {
+/* simple, interesting connector: a quiet tick in the gutter that lights up
+   cyan and grows when you hover the entry */
+.exp-item::before {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 35%;
-  background: linear-gradient(transparent, var(--accent-cool), transparent);
-  transform: translateY(-120%);
-  animation: tl-flow 3.6s linear infinite;
+  left: -1.4rem;
+  top: clamp(1.75rem, 3vw, 2.5rem);
+  width: 2px;
+  height: 1.4rem;
+  border-radius: 2px;
+  background: var(--line-strong);
+  transition: background 0.3s ease, height 0.35s var(--ease-spring);
 }
 
-@keyframes tl-flow {
-  to {
-    transform: translateY(320%);
-  }
-}
-
-.tl-item {
-  position: relative;
-  padding-block: 0.85rem;
-}
-
-.tl-dot {
-  position: absolute;
-  left: calc(-2rem + 1px);
-  top: 2rem;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--line-strong);
-  transform: translateX(-50%);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.tl-item.is-highlight .tl-dot {
-  border-color: var(--accent-cool);
+.exp-item:hover::before {
   background: var(--accent-cool);
-  box-shadow: 0 0 0 5px var(--glow-cool);
+  height: 2.6rem;
 }
 
-.tl-card {
-  position: relative;
-  padding: 1.5rem 1.75rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
-  transition: border-color 0.3s var(--ease-spring),
-    background 0.3s ease, box-shadow 0.3s var(--ease-spring);
-}
-
-.tl-card:hover {
-  border-color: var(--line-strong);
-  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
-  box-shadow: 0 24px 44px -26px rgba(0, 0, 0, 0.7);
-}
-
-.tl-item.is-highlight .tl-card {
-  border-color: color-mix(in srgb, var(--accent-cool) 45%, var(--line));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-cool) 24%, transparent),
-    0 20px 50px -32px var(--glow-cool);
-}
-
-.tl-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.tl-name {
-  font-size: var(--size-lg);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.tl-now {
-  display: inline-block;
-  margin-right: 0.6rem;
-  padding: 0.12rem 0.6rem;
-  border-radius: var(--radius-pill);
+.exp-dates {
   font-family: var(--font-label);
-  font-size: 0.68rem;
+  font-size: var(--size-mono);
+  color: var(--text-mute);
+  padding-top: 0.3rem;
+}
+
+/* Apple-clean: Geist, not the display face */
+.exp-org {
+  font-family: var(--font-sans);
+  font-size: var(--size-lg);
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  vertical-align: 0.12em;
+  letter-spacing: -0.015em;
+  transition: color 0.25s ease;
+}
+
+.exp-item:hover .exp-org {
   color: var(--accent-cool);
-  background: color-mix(in srgb, var(--accent-cool) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-cool) 45%, transparent);
 }
 
-.tl-meta {
-  flex-shrink: 0;
-}
-
-.tl-detail {
-  margin-top: 0.6rem;
+.exp-role {
+  margin-top: 0.2rem;
+  font-family: var(--font-sans);
+  font-size: var(--size-md);
   color: var(--text-dim);
+}
+
+.exp-detail {
+  margin-top: 0.75rem;
+  max-width: 58ch;
+  color: var(--text-mute);
+}
+
+@media (max-width: 620px) {
+  .exp-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .exp-dates {
+    order: -1;
+    padding-top: 0;
+  }
+  .exp-item::before {
+    display: none;
+  }
 }
