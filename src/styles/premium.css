@@ -277,7 +277,7 @@
 
 .wire-flow {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--wire-bright);
   stroke-width: 1.75;
   stroke-dasharray: 0.14 0.86;
   stroke-dashoffset: 1;
@@ -285,7 +285,7 @@
 }
 
 .wire-flow-2 {
-  stroke: var(--accent-2);
+  stroke: var(--wire-soft);
   animation-duration: 6.5s;
   animation-delay: -2.4s;
 }
@@ -663,7 +663,7 @@
   right: 0;
   top: 0;
   height: 35%;
-  background: linear-gradient(transparent, var(--accent), transparent);
+  background: linear-gradient(transparent, var(--accent-cool), transparent);
   transform: translateY(-120%);
   animation: tl-flow 3.6s linear infinite;
 }
@@ -693,9 +693,9 @@
 }
 
 .tl-item.is-highlight .tl-dot {
-  border-color: var(--accent);
-  background: var(--accent);
-  box-shadow: 0 0 0 5px var(--glow-warm);
+  border-color: var(--accent-cool);
+  background: var(--accent-cool);
+  box-shadow: 0 0 0 5px var(--glow-cool);
 }
 
 .tl-card {
@@ -715,9 +715,9 @@
 }
 
 .tl-item.is-highlight .tl-card {
-  border-color: var(--accent-dim);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
-    0 20px 50px -32px var(--glow-warm);
+  border-color: color-mix(in srgb, var(--accent-cool) 45%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-cool) 24%, transparent),
+    0 20px 50px -32px var(--glow-cool);
 }
 
 .tl-head {
@@ -745,9 +745,9 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   vertical-align: 0.12em;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  border: 1px solid var(--accent-dim);
+  color: var(--accent-cool);
+  background: color-mix(in srgb, var(--accent-cool) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cool) 45%, transparent);
 }
 
 .tl-meta {

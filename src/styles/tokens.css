@@ -11,14 +11,21 @@
   --accent: #e0a458;
   --accent-2: #e8826b;
   --accent-dim: #8a6a3f;
+  /* cooler accent variants so amber isn't the only colour */
+  --accent-cool: #6cc7de;
+  --accent-violet: #a896f5;
   --line: #24282b;
   --line-strong: #34393d;
 
-  /* subtle, near-monochrome ambient — a faint warm whisper, not a wash */
+  /* glows */
   --glow-warm: rgba(224, 164, 88, 0.06);
-  --glow-cool: rgba(150, 160, 175, 0.05);
+  --glow-cool: rgba(108, 199, 222, 0.22);
   --glow-neutral: rgba(255, 255, 255, 0.06);
-  --accent-gradient: linear-gradient(102deg, var(--accent), var(--accent-2));
+  /* hero rotating text gradient — cyan to violet */
+  --accent-gradient: linear-gradient(100deg, var(--accent-cool), var(--accent-violet));
+  /* white wire flows */
+  --wire-bright: rgba(255, 255, 255, 0.75);
+  --wire-soft: rgba(255, 255, 255, 0.4);
 
   /* glass */
   --glass-bg: rgba(20, 23, 25, 0.55);

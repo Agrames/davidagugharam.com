@@ -54,7 +54,7 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--accent-cool);
   color: var(--bg);
 }
 
@@ -74,7 +74,7 @@ h3 {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: var(--accent);
+  color: var(--accent-cool);
 }
 
 .mono {
@@ -105,7 +105,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--accent-cool);
 }
 
 /* remove the 300ms mobile tap delay on interactive elements */
@@ -118,7 +118,7 @@ button,
 
 /* focus */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-cool);
   outline-offset: 3px;
   border-radius: 4px;
 }
