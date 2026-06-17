@@ -248,6 +248,61 @@
 }
 
 /* ============================ projects showcase ============================ */
+/* decorative "wires" behind the projects with a light pulse flowing through */
+#projects .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.proj-wires {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.proj-wires svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wire-base {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.25;
+}
+
+.wire-flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-dasharray: 0.14 0.86;
+  stroke-dashoffset: 1;
+  animation: wire-flow 5.5s linear infinite;
+}
+
+.wire-flow-2 {
+  stroke: var(--accent-2);
+  animation-duration: 6.5s;
+  animation-delay: -2.4s;
+}
+
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire-flow {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 .proj-list {
   display: flex;
   flex-direction: column;
@@ -255,11 +310,22 @@
 
 .proj {
   perspective: 1000px;
+  width: min(100%, 40rem);
+  margin-block: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+/* snake / zigzag flow — every other entry pushes to the opposite side */
+.proj:nth-child(even) {
+  margin-left: auto;
 }
 
 .proj-card {
   position: relative;
   display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
   padding: clamp(1.75rem, 3vw, 2.75rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
@@ -268,7 +334,111 @@
   transform-style: preserve-3d;
   transition: border-color 0.3s var(--ease-spring),
     box-shadow 0.3s var(--ease-spring);
-  margin-block: 0.6rem;
+}
+
+/* small cue shown on the collapsed card (hover-capable devices only) */
+/* + indicator (top-right); rotates to × when the card is open/hovered */
+.proj-toggle {
+  position: absolute;
+  top: clamp(1.75rem, 3vw, 2.75rem);
+  right: clamp(1.75rem, 3vw, 2.75rem);
+  width: 20px;
+  height: 20px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.proj-toggle::before,
+.proj-toggle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--text-mute);
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s var(--ease-spring), background 0.25s ease;
+}
+
+.proj-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* hover-reveal: title + date stay; summary + tags collapsed by default on
+   EVERY device, and opened by tap (.is-open), keyboard focus, or hover */
+.proj-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-spring);
+}
+
+.proj-reveal-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.08s;
+}
+
+.proj-card.is-open .proj-reveal,
+.proj-card:focus-within .proj-reveal {
+  grid-template-rows: 1fr;
+}
+
+.proj-card.is-open .proj-reveal-inner,
+.proj-card:focus-within .proj-reveal-inner {
+  opacity: 1;
+}
+
+.proj-card.is-open .proj-toggle::before,
+.proj-card:focus-within .proj-toggle::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--accent);
+}
+
+.proj-card.is-open .proj-toggle::after,
+.proj-card:focus-within .proj-toggle::after {
+  transform: translate(-50%, -50%) rotate(135deg);
+  background: var(--accent);
+}
+
+/* devices with a real pointer also reveal on hover */
+@media (hover: hover) {
+  .proj-card:hover .proj-reveal {
+    grid-template-rows: 1fr;
+  }
+  .proj-card:hover .proj-reveal-inner {
+    opacity: 1;
+  }
+  .proj-card:hover .proj-toggle::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--accent);
+  }
+  .proj-card:hover .proj-toggle::after {
+    transform: translate(-50%, -50%) rotate(135deg);
+    background: var(--accent);
+  }
+}
+
+/* never hide content from people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .proj-reveal {
+    grid-template-rows: 1fr !important;
+  }
+  .proj-reveal-inner {
+    opacity: 1 !important;
+  }
+  .proj-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .proj {
+    width: 100%;
+    margin-inline: 0;
+  }
 }
 
 .proj-card:hover {
@@ -322,7 +492,7 @@
 
 .proj-summary {
   max-width: 54ch;
-  margin-top: 1.1rem;
+  margin-top: 1.5rem;
   font-size: var(--size-md);
   color: var(--text-dim);
 }
@@ -341,55 +511,72 @@
 }
 
 /* ============================ certifications ============================ */
+/* bento grid: cells share hairline dividers (gap shows the line colour) */
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.cert-card {
-  position: relative;
-  padding: 1.75rem;
-  border-radius: var(--radius);
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
-  transition: border-color 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
-.cert-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: 0 24px 44px -26px rgba(0, 0, 0, 0.7);
-}
-
-.cert-mark {
-  display: block;
-  width: 26px;
-  height: 26px;
-  margin-bottom: 1.1rem;
-  border-radius: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--line-strong);
+.cert-cell {
   position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  background: var(--bg-2);
+  overflow: hidden;
+  transition: background 0.3s ease;
 }
 
-.cert-mark::after {
-  content: '';
+.cert-cell:hover {
+  background: var(--surface);
+}
+
+.cert-spot {
   position: absolute;
-  inset: 9px;
-  border-radius: 2px;
-  background: var(--accent);
-  opacity: 0.85;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    18rem 18rem at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.07),
+    transparent 55%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.cert-cell:hover .cert-spot {
+  opacity: 1;
+}
+
+.cert-cell > *:not(.cert-spot) {
+  position: relative;
+  z-index: 1;
+}
+
+.cert-index {
+  color: var(--text-mute);
+  font-size: var(--size-xs);
+  letter-spacing: 0.1em;
 }
 
 .cert-name {
+  margin-top: 0.75rem;
   font-size: var(--size-md);
   font-weight: 500;
   letter-spacing: -0.01em;
 }
 
 .cert-date {
-  display: block;
-  margin-top: 0.6rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: var(--text-mute);
 }
 
 @media (max-width: 640px) {
@@ -457,13 +644,34 @@
   padding-left: 2rem;
 }
 
+/* rail with a light pulse flowing down it (the "info flow" motif) */
 .tl-line {
   position: absolute;
   left: 5px;
   top: 0.5rem;
   bottom: 0.5rem;
-  width: 1px;
-  background: linear-gradient(var(--line-strong), transparent);
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--line-strong), var(--line) 55%, transparent);
+  overflow: hidden;
+}
+
+.tl-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 35%;
+  background: linear-gradient(transparent, var(--accent), transparent);
+  transform: translateY(-120%);
+  animation: tl-flow 3.6s linear infinite;
+}
+
+@keyframes tl-flow {
+  to {
+    transform: translateY(320%);
+  }
 }
 
 .tl-item {
@@ -473,13 +681,14 @@
 
 .tl-dot {
   position: absolute;
-  left: -2rem;
-  top: 1.9rem;
+  left: calc(-2rem + 1px);
+  top: 2rem;
   width: 11px;
   height: 11px;
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--line-strong);
+  transform: translateX(-50%);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -490,20 +699,25 @@
 }
 
 .tl-card {
+  position: relative;
   padding: 1.5rem 1.75rem;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
-  transition: border-color 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+  transition: border-color 0.3s var(--ease-spring),
+    background 0.3s ease, box-shadow 0.3s var(--ease-spring);
 }
 
 .tl-card:hover {
   border-color: var(--line-strong);
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
   box-shadow: 0 24px 44px -26px rgba(0, 0, 0, 0.7);
 }
 
 .tl-item.is-highlight .tl-card {
   border-color: var(--accent-dim);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 20px 50px -32px var(--glow-warm);
 }
 
 .tl-head {
@@ -518,6 +732,22 @@
   font-size: var(--size-lg);
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+
+.tl-now {
+  display: inline-block;
+  margin-right: 0.6rem;
+  padding: 0.12rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 0.12em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid var(--accent-dim);
 }
 
 .tl-meta {

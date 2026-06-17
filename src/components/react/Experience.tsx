@@ -32,7 +32,10 @@ export default function Experience({ items }: { items: Item[] }) {
             transition={{ type: 'spring', stiffness: 250, damping: 18 }}
           >
             <div className="tl-head">
-              <h3 className="tl-name">{it.name}</h3>
+              <h3 className="tl-name">
+                {it.highlight && <span className="tl-now">Current</span>}
+                {it.name}
+              </h3>
               <span className="tl-meta mono">{it.meta}</span>
             </div>
             {it.detail && <p className="tl-detail">{it.detail}</p>}

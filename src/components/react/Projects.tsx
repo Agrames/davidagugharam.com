@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import {
   LazyMotion,
   m,
@@ -37,6 +37,7 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement | null>(null);
   const rectRef = useRef<DOMRect | null>(null);
+  const [open, setOpen] = useState(false);
 
   // pointer-driven tilt for depth
   const mx = useMotionValue(0.5);
@@ -67,10 +68,25 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
     my.set(0.5);
   };
 
-  const Wrapper = p.repo ? m.a : m.div;
-  const interactiveProps = p.repo
+  const isLink = !!p.repo;
+  const Wrapper = isLink ? m.a : m.div;
+  const toggle = () => setOpen((o) => !o);
+  // links navigate; non-link cards become a tap/keyboard disclosure so the
+  // reveal works on touch (iPad/iPhone) and for keyboard users, not just hover
+  const interactiveProps = isLink
     ? { href: p.repo, target: '_blank', rel: 'noreferrer' }
-    : {};
+    : {
+        role: 'button',
+        tabIndex: 0,
+        'aria-expanded': open,
+        onClick: toggle,
+        onKeyDown: (e: React.KeyboardEvent) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        },
+      };
 
   const style: MotionStyle = reduce
     ? {}
@@ -87,7 +103,7 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
     >
       <Wrapper
         ref={ref as never}
-        className="proj-card"
+        className={`proj-card${open ? ' is-open' : ''}`}
         onPointerEnter={onEnter}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
@@ -107,12 +123,17 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
           <span className="proj-num">{String(p.num).padStart(2, '0')}</span>
           <span className="proj-dates">{p.dates}</span>
         </span>
+        <span className="proj-toggle" aria-hidden="true" />
         <h3 className="proj-title">{p.title}</h3>
-        <p className="proj-summary">{p.summary}</p>
-        <span className="proj-foot mono">
-          <span className="proj-tags">{p.tags.join('  /  ')}</span>
-          {p.repo && <span className="proj-cta">view code →</span>}
-        </span>
+        <div className="proj-reveal">
+          <div className="proj-reveal-inner">
+            <p className="proj-summary">{p.summary}</p>
+            <p className="proj-foot mono">
+              <span className="proj-tags">{p.tags.join('  /  ')}</span>
+              {p.repo && <span className="proj-cta">view code →</span>}
+            </p>
+          </div>
+        </div>
       </Wrapper>
     </m.div>
   );
