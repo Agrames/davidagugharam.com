@@ -114,6 +114,8 @@ button,
 .btn,
 .chip {
   touch-action: manipulation;
+  /* drop the grey tap-flash on iOS/Android — these have custom press states */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* focus */

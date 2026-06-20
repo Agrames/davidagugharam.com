@@ -201,10 +201,50 @@ const personSchema = {
   </main>
 
   <Footer />
+
+  <script>
+    if ('IntersectionObserver' in window) {
+      // pause the decorative project wires while they're scrolled out of view —
+      // an idle infinite animation off-screen wastes battery on phones
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const wires = document.querySelector('.proj-wires');
+      const projectsSection = document.getElementById('projects');
+      if (wires && projectsSection && !reduce) {
+        new IntersectionObserver(([e]) => {
+          wires.classList.toggle('is-paused', !e.isIntersecting);
+        }).observe(projectsSection);
+      }
+
+      // safety net: each section's content is server-rendered at opacity:0 and
+      // faded in by its island. if an island ever fails to hydrate (flaky
+      // network, old browser), reveal anything that's in view but still hidden
+      // after a grace window so a section can't silently disappear.
+      const net = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const el = e.target;
+            net.unobserve(el);
+            if (!(el instanceof HTMLElement)) continue;
+            setTimeout(() => {
+              if (parseFloat(getComputedStyle(el).opacity) < 0.05) {
+                el.style.transition = 'opacity .5s ease, transform .5s ease';
+                el.style.opacity = '1';
+                el.style.transform = 'none';
+              }
+            }, 1500);
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px' }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => net.observe(el));
+    }
+  </script>
 </Base>
 
 <style>
   .hero {
+    min-height: 100vh; /* fallback for browsers without small-viewport units */
     min-height: 100svh;
     display: flex;
     /* `safe` keeps the top from clipping when content is taller than the

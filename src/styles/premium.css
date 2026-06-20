@@ -66,6 +66,9 @@
   letter-spacing: -0.01em;
   color: var(--text);
   white-space: nowrap;
+  /* padding grows the tap area to ~44px; negative margin keeps the nav height */
+  padding: 0.6rem 0.4rem;
+  margin: -0.6rem -0.4rem;
 }
 
 .fn-links {
@@ -301,6 +304,11 @@
     animation: none;
     opacity: 0;
   }
+}
+
+/* stop the flow animation while the projects section is scrolled out of view */
+.proj-wires.is-paused .wire-flow {
+  animation-play-state: paused;
 }
 
 .proj-list {
