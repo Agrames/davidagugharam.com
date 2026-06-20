@@ -17,6 +17,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // own the scroll position on load. the browser's auto-restore lands in
+      // the wrong place here because the page's full height settles late
+      // (deferred islands + web fonts). no hash -> top; hash -> that section.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.addEventListener('load', () => {
+        const id = location.hash ? location.hash.slice(1) : '';
+        const target = id && document.getElementById(id);
+        const go = () =>
+          target
+            ? target.scrollIntoView({ behavior: 'instant', block: 'start' })
+            : window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        go();
+        // fonts swap in and grow the layout; re-pin a deep link once they settle
+        if (target && document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+      });
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
