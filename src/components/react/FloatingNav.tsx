@@ -91,14 +91,12 @@ export default function FloatingNav() {
         <a
           href="#top"
           className="fn-brand"
-          aria-label="David Agugharam, back to top"
           onMouseEnter={() => setBrandHover(true)}
           onMouseLeave={() => setBrandHover(false)}
         >
           {NAME.split('').map((ch, i) => (
             <m.span
               key={i}
-              aria-hidden="true"
               style={{ whiteSpace: 'pre' }}
               animate={{ color: brandHover ? '#e0a458' : '#f0eee9' }}
               transition={{ duration: 0.18, delay: brandHover && !reduce ? i * 0.025 : 0 }}
@@ -106,6 +104,7 @@ export default function FloatingNav() {
               {ch}
             </m.span>
           ))}
+          <span className="sr-only">, back to top</span>
         </a>
 
         <div className="fn-links" onMouseLeave={() => setHovered(null)}>

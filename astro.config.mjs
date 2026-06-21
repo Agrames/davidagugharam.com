@@ -4,10 +4,11 @@ import sitemap from '@astrojs/sitemap';
 
 import react from '@astrojs/react';
 
-// all CSS/JS forced external so the CSP in public/_headers needs no 'unsafe-inline'
+// CSS is inlined into <head> (CSP allows 'unsafe-inline' styles) so there are no
+// render-blocking stylesheet requests; fonts/images stay external (font-src 'self')
 export default defineConfig({
   site: 'https://davidagugharam.com',
   integrations: [sitemap(), react()],
-  build: { inlineStylesheets: 'never' },
+  build: { inlineStylesheets: 'always' },
   vite: { build: { assetsInlineLimit: 0 } },
 });
