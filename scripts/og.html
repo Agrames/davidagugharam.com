@@ -1,20 +1,10 @@
 <!doctype html>
 <!-- source for public/og.png - regenerate with:
-  chrome --headless --hide-scrollbars --screenshot=public/og.png --window-size=1200,630 --default-background-color=00000000 --virtual-time-budget=4000 scripts/og.html -->
+  chrome --headless --hide-scrollbars --screenshot=<ABS>/public/og.png --window-size=1200,630 --force-device-scale-factor=1 --virtual-time-budget=4000 file:///<ABS>/scripts/og.html -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <style>
-      @font-face {
-        font-family: 'Clash Display';
-        src: url('../public/fonts/clash-display-600.woff2') format('woff2');
-        font-weight: 600;
-      }
-      @font-face {
-        font-family: 'Clash Display';
-        src: url('../public/fonts/clash-display-700.woff2') format('woff2');
-        font-weight: 700;
-      }
       @font-face {
         font-family: 'Geist';
         src: url('../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
@@ -27,81 +17,23 @@
       body {
         width: 1200px;
         height: 630px;
-        padding: 0 110px;
-        background:
-          radial-gradient(48% 60% at 24% 38%, rgba(108, 199, 222, 0.18), transparent 62%),
-          radial-gradient(46% 58% at 88% 96%, rgba(168, 150, 245, 0.12), transparent 60%),
-          #0d0f10;
-        color: #f0eee9;
-        font-family: 'Geist', sans-serif;
-        display: flex;
-        align-items: center;
-        gap: 88px;
-        overflow: hidden;
-      }
-
-      .badge {
-        flex: none;
-        width: 304px;
-        height: 304px;
-        border-radius: 68px;
-        background: linear-gradient(158deg, #1c2023, #121517);
-        border: 1px solid rgba(255, 255, 255, 0.10);
-        box-shadow: 0 44px 90px -30px rgba(0, 0, 0, 0.85),
-          inset 0 1px 0 rgba(255, 255, 255, 0.10),
-          0 0 90px 2px rgba(108, 199, 222, 0.16);
+        background: #0d0f10;
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
-      .badge span {
-        font-family: 'Clash Display', sans-serif;
-        font-weight: 700;
-        font-size: 156px;
-        letter-spacing: -8px;
-        line-height: 1;
-        background: linear-gradient(135deg, #ffffff 35%, #6cc7de);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .text { display: flex; flex-direction: column; }
-
-      .name {
-        font-family: 'Clash Display', sans-serif;
+      .da {
+        font-family: 'Geist', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
         font-weight: 600;
-        font-size: 92px;
-        letter-spacing: -0.02em;
-        line-height: 0.98;
-      }
-
-      .role {
-        font-size: 31px;
-        font-weight: 450;
-        color: #a6a199;
-        margin-top: 26px;
-      }
-      .role b { color: #6cc7de; font-weight: 600; }
-
-      .url {
-        font-family: 'Geist', sans-serif;
-        font-size: 26px;
-        font-weight: 500;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #8c877e;
-        margin-top: 40px;
+        font-size: 300px;
+        letter-spacing: -14px;
+        line-height: 1;
+        color: #ffffff;
       }
     </style>
   </head>
   <body>
-    <div class="badge"><span>DA</span></div>
-    <div class="text">
-      <p class="name">David<br />Agugharam</p>
-      <p class="role">Software Engineering <b>&middot;</b> Cybersecurity</p>
-      <p class="url">davidagugharam.com</p>
-    </div>
+    <div class="da">DA</div>
   </body>
 </html>
