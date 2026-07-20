@@ -18,6 +18,7 @@ interface Project {
   tags: string[];
   dates: string;
   repo?: string;
+  demo?: string;
   compact?: boolean;
 }
 
@@ -68,13 +69,15 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
     my.set(0.5);
   };
 
-  const isLink = !!p.repo;
+  // a live demo takes the card's click; otherwise fall back to the repo
+  const href = p.demo ?? p.repo;
+  const isLink = !!href;
   const Wrapper = isLink ? m.a : m.div;
   const toggle = () => setOpen((o) => !o);
   // links navigate; non-link cards become a tap/keyboard disclosure so the
   // reveal works on touch (iPad/iPhone) and for keyboard users, not just hover
   const interactiveProps = isLink
-    ? { href: p.repo, target: '_blank', rel: 'noreferrer' }
+    ? { href, target: '_blank', rel: 'noreferrer' }
     : {
         role: 'button',
         tabIndex: 0,
@@ -130,7 +133,9 @@ function ProjectItem({ p, index }: { p: Project; index: number }) {
             <p className="proj-summary">{p.summary}</p>
             <p className="proj-foot mono">
               <span className="proj-tags">{p.tags.join('  /  ')}</span>
-              {p.repo && <span className="proj-cta">view code →</span>}
+              {href && (
+                <span className="proj-cta">{p.demo ? 'live demo →' : 'view code →'}</span>
+              )}
             </p>
           </div>
         </div>
