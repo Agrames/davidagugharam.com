@@ -1,0 +1,166 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}[
+  SmallCapsFont={Latin Modern Roman Caps},
+  SmallCapsFeatures={Letters=SmallCaps}
+]
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{geometry}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.2cm,bottom=1.2cm}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge David Agugharam} \\ \vspace{4pt}
+    \small 07918 100857 $\cdot$ davidagugharam@gmail.com $\cdot$
+    \href{https://davidagugharam.com}{davidagugharam.com} $\cdot$
+    \href{https://linkedin.com/in/david-agugharam}{linkedin.com/in/david-agugharam} $\cdot$
+    \href{https://github.com/Agrames}{github.com/Agrames}
+\end{center}
+
+%----------EDUCATION----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Hertfordshire}{Hatfield, UK}
+      {Bachelor of Science in Computer Science (Software Engineering)}{Expected May 2027}
+      \resumeItemListStart
+        \resumeItem{Predicted \textbf{First Class Honours}}
+        \resumeItem{Relevant coursework: Artificial Intelligence, Operating Systems \& Networks, Algorithms \& Data Structures, Database Systems, Principles \& Practices of Large-Scale Programming, Team Software Project}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%----------PROJECTS----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Security Monitoring Platform (SIEM)} $|$ \emph{Python, asyncio, PostgreSQL, FastAPI, Docker}}{Jun -- Jul 2026}
+          \resumeItemListStart
+            \resumeItem{Built a from-scratch \textbf{SIEM} that ingests syslog over UDP/TCP, parses RFC 3164 and 5424 formats, and stores normalised events to \textbf{PostgreSQL}; deployed live at \href{https://siem.davidagugharam.com}{siem.davidagugharam.com}}
+            \resumeItem{Wrote an \textbf{asyncio} collector and a sliding-window detector that flags \textbf{SSH brute-force} attacks in real time and streams alerts to a \textbf{FastAPI} dashboard over server-sent events}
+            \resumeItem{Containerised the stack with \textbf{Docker Compose} and deployed to a cloud server behind a Cloudflare Tunnel, with automatic restart on reboot}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Item Sharing Association System} $|$ \emph{Java, OOP, File I/O, Git}}{Jan -- Apr 2026}
+          \resumeItemListStart
+            \resumeItem{Built the \textbf{file persistence layer} (two classes) that the rest of a four-person team integrated against, defining the load and save interfaces}
+            \resumeItem{Designed a \textbf{two-pass file loader} that resolves object dependencies at load time, reconstructing all member and item relationships without a database}
+            \resumeItem{Set up the team \textbf{Git workflow} and wrote a contribution guide so teammates could work in parallel to deadline}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Secure Authentication System} $|$ \emph{Java, Spring Boot, REST API}}{Jan 2026}
+          \resumeItemListStart
+            \resumeItem{Built a Spring Boot authentication service with \textbf{password hashing}, \textbf{role-based access control}, and REST endpoints with structured input validation}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{AI Safety Gridworlds} $|$ \emph{Python, Reinforcement Learning}}{Apr 2026}
+          \resumeItemListStart
+            \resumeItem{Implemented three \textbf{reinforcement-learning} gridworld environments in Python, each enforcing a different agent safety constraint}
+            \resumeItem{Compared agent behaviour across policy types and analysed where outcomes diverged from expected safe behaviour}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Automated Gate System} $|$ \emph{C++, ESP32, Wokwi}}{Mar 2026}
+          \resumeItemListStart
+            \resumeItem{Designed and implemented an \textbf{embedded gate controller}, taking it from initial design to a tested working build}
+            \resumeItem{Debugged library conflicts, timing logic, and \textbf{rising-edge detection} to reach correct behaviour across all test cases}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%----------EXPERIENCE----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Bright Network}{Remote}
+      {Internship Experience UK (IEUK), Engineering \& Technology}{Jun 2026}
+      \resumeItemListStart
+        \resumeItem{Built a \textbf{Python (pandas)} pipeline that validated and analysed \textbf{5,000 telemetry readings} across 10 offshore wind turbines, flagging maintenance cases on temperature and vibration thresholds (2 of 10 flagged)}
+        \resumeItem{Packaged the tool with an \textbf{argparse CLI} and \textbf{Docker}, and wrote an engineering report recommending a real-time \textbf{streaming architecture} (IoT gateway, message queue, stream processing, hot/cold storage)}
+        \resumeItem{Attended industry keynotes from Google, JLR, Lloyds and Bank of America}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Aptech}{Remote}
+      {Website Developer}{Oct -- Dec 2023}
+      \resumeItemListStart
+        \resumeItem{Contributed \textbf{front-end web development} tasks within a small team, delivering assigned components to deadline}
+        \resumeItem{Wrote shared setup and contribution documentation that reduced repeat questions during onboarding}
+        \resumeItem{Tested pages across \textbf{multiple browsers and devices}, logging and reporting defects before release}
+      \resumeItemListEnd
+    \resumeSubheading
+      {British Heart Foundation}{Edgware, London}
+      {Retail Volunteer}{Apr -- Jun 2024}
+      \resumeItemListStart
+        \resumeItem{Sorted, priced and displayed donated stock and served customers at the till in a busy charity shop, supporting daily retail operations and Gift Aid sign-ups}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%----------CERTIFICATIONS----------
+\section{Certifications \& Professional Development}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading{\textbf{ISC2 Certified in Cybersecurity (CC)}}{Oct 2025}
+    \resumeProjectHeading{\textbf{Foundations in Cybersecurity} (Google)}{Jul 2025}
+    \resumeProjectHeading{\textbf{Crash Course on Python} (Google)}{Jul 2025}
+    \resumeProjectHeading{\textbf{AI \& Java Workshop}, Microsoft Reactor (LangChain4j, LLM API integration)}{Feb 2026}
+  \resumeSubHeadingListEnd
+
+%----------SKILLS----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, Java, C++, JavaScript, HTML \& CSS} \\
+     \textbf{Tools \& Technologies}{: Git, Linux, SQL, PostgreSQL, Docker, Spring Boot, FastAPI, LangChain4j, Bash, VS Code, NetBeans, Wokwi, Microsoft 365} \\
+     \textbf{Networking \& Security}{: TCP/IP, subnetting, static routing, DHCP, access control, SIEM, log monitoring} \\
+     \textbf{Concepts}{: OOP, algorithms \& data structures, REST APIs, systems troubleshooting, technical documentation} \\
+    }}
+ \end{itemize}
+
+\end{document}
