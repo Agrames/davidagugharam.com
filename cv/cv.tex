@@ -61,7 +61,7 @@
 
 %----------HEADING----------
 \begin{center}
-    {\Huge David Agugharam} \\ \vspace{4pt}
+    {\Huge \textbf{David Agugharam}} \\ \vspace{4pt}
     \small 07918 100857 $\cdot$ davidagugharam@gmail.com $\cdot$
     \href{https://davidagugharam.com}{davidagugharam.com} $\cdot$
     \href{https://linkedin.com/in/david-agugharam}{linkedin.com/in/david-agugharam} $\cdot$
@@ -87,7 +87,7 @@
           {\textbf{Security Monitoring Platform (SIEM)} $|$ \emph{Python, asyncio, PostgreSQL, FastAPI, Docker}}{Jun -- Jul 2026}
           \resumeItemListStart
             \resumeItem{Built a from-scratch \textbf{SIEM} that ingests syslog over UDP/TCP, parses RFC 3164 and 5424 formats, and stores normalised events to \textbf{PostgreSQL}; source at \href{https://github.com/Agrames/siem}{github.com/Agrames/siem}}
-            \resumeItem{Wrote an \textbf{asyncio} collector and a sliding-window detector that flags \textbf{SSH brute-force} attacks in real time and streams alerts to a \textbf{FastAPI} dashboard over server-sent events}
+            \resumeItem{Wrote an \textbf{asyncio} collector and a sliding-window detector that flags \textbf{SSH brute-force} attacks (5 failed logins within 2 minutes) and streams alerts to a \textbf{FastAPI} dashboard}
             \resumeItem{Deployed with \textbf{Docker Compose} to an \textbf{Ubuntu} cloud server: SSH key login, swap configured, and a Cloudflare Tunnel run as a \textbf{systemd} service that survives reboots}
           \resumeItemListEnd
       \resumeProjectHeading
@@ -111,7 +111,7 @@
       \resumeProjectHeading
           {\textbf{Automated Gate System} $|$ \emph{C++, ESP32, Wokwi}}{Mar 2026}
           \resumeItemListStart
-            \resumeItem{Designed and implemented an \textbf{embedded gate controller}, taking it from initial design to a tested working build}
+            \resumeItem{Designed and built an \textbf{embedded gate controller} in C++ for the ESP32, tested through to a working build}
             \resumeItem{Debugged library conflicts, timing logic, and \textbf{rising-edge detection} to reach correct behaviour across all test cases}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
@@ -124,14 +124,12 @@
       {Internship Experience UK (IEUK), Engineering \& Technology}{Jun 2026}
       \resumeItemListStart
         \resumeItem{Built a \textbf{Python (pandas)} pipeline that validated and analysed \textbf{5,000 telemetry readings} across 10 offshore wind turbines, flagging maintenance cases on temperature and vibration thresholds (2 of 10 flagged)}
-        \resumeItem{Packaged the tool with an \textbf{argparse CLI} and \textbf{Docker}, and wrote an engineering report recommending a real-time \textbf{streaming architecture} (IoT gateway, message queue, stream processing, hot/cold storage)}
-        \resumeItem{Attended industry keynotes from Google, JLR, Lloyds and Bank of America}
-      \resumeItemListEnd
+        \resumeItem{Packaged the tool with an \textbf{argparse CLI} and \textbf{Docker}, and wrote an engineering report recommending a real-time \textbf{streaming architecture} (IoT gateway, message queue, stream processing, hot/cold storage)}      \resumeItemListEnd
     \resumeSubheading
       {Aptech}{Remote}
       {Website Developer}{Oct -- Dec 2023}
       \resumeItemListStart
-        \resumeItem{Contributed \textbf{front-end web development} tasks within a small team, delivering assigned components to deadline}
+        \resumeItem{Built \textbf{front-end web components} in a small remote team, delivering each assigned piece to deadline}
         \resumeItem{Wrote shared setup and contribution documentation that reduced repeat questions during onboarding}
         \resumeItem{Tested pages across \textbf{multiple browsers and devices}, logging and reporting defects before release}
       \resumeItemListEnd
@@ -139,18 +137,18 @@
       {British Heart Foundation}{Edgware, London}
       {Retail Volunteer}{Apr -- Jun 2024}
       \resumeItemListStart
-        \resumeItem{Sorted, priced and displayed donated stock and served customers at the till in a busy charity shop, supporting daily retail operations and Gift Aid sign-ups}
+        \resumeItem{Priced and displayed donated stock and served customers at the till in a busy charity shop}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
 %----------CERTIFICATIONS----------
 \section{Certifications \& Professional Development}
-  \resumeSubHeadingListStart
-    \resumeProjectHeading{\textbf{ISC2 Certified in Cybersecurity (CC)}}{Oct 2025}
-    \resumeProjectHeading{\textbf{Foundations in Cybersecurity} (Google)}{Jul 2025}
-    \resumeProjectHeading{\textbf{Crash Course on Python} (Google)}{Jul 2025}
-    \resumeProjectHeading{\textbf{AI \& Java Workshop}, Microsoft Reactor (LangChain4j, LLM API integration)}{Feb 2026}
-  \resumeSubHeadingListEnd
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt, topsep=0pt]
+    \item \small\textbf{ISC2 Certified in Cybersecurity (CC)} $|$ Oct 2025
+    \item \small\textbf{Foundations in Cybersecurity} (Google) $|$ Jul 2025
+    \item \small\textbf{Crash Course on Python} (Google) $|$ Jul 2025
+    \item \small\textbf{AI \& Java Workshop}, Microsoft Reactor (LangChain4j, LLM API integration) $|$ Feb 2026
+  \end{itemize}
 
 %----------SKILLS----------
 \section{Technical Skills}
